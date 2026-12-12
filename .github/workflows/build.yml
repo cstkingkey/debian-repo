@@ -16,7 +16,7 @@ permissions:
   contents: write
 
 env:
-  PACKAGES: "zlib-ng libzstd brotli pcre2 sqlite3 nginx openssh"
+  PACKAGES: "zlib libzstd brotli pcre2 sqlite3 nginx openssh"
   DEB_HOST: "deb.debian.org"
 
 jobs:
@@ -57,18 +57,22 @@ jobs:
 
           BUILD_LIST=""
           for pkg in $PACKAGES; do
-            UPSTREAM_VER=$(apt-cache showsrc "$pkg" | awk '/^Version:/ {print $2}' | sort -V | tail -n 1)
+            UPSTREAM_VER=$(apt-cache showsrc "$pkg" 2>/dev/null | awk '/^Version:/ {print $2}' | sort -V | tail -n 1 || true)
+            if [ -z "$UPSTREAM_VER" ]; then
+              echo "[$pkg] 未找到源码包，跳过。"
+              continue
+            fi
             TARGET_VER="${UPSTREAM_VER}+v3"
             echo "[$pkg] 上游最高版本 (含 backports): $UPSTREAM_VER -> 目标版本: $TARGET_VER"
 
-            if [ "$FORCE" == "true" ] || ! echo "$EXISTING_PKGS" | grep -q "Version: ${TARGET_VER}"; then
+            if [ "$FORCE" = "true" ] || ! echo "$EXISTING_PKGS" | grep -qF "Version: ${TARGET_VER}"; then
               echo "-> 加入待编译队列: $pkg"
               BUILD_LIST="${BUILD_LIST} ${pkg}"
             else
               echo "-> 已是最新，跳过。"
             fi
           done
-
+          
           BUILD_LIST=$(echo "$BUILD_LIST" | xargs)
           echo "build_list=$BUILD_LIST" >> $GITHUB_OUTPUT
           if [ -n "$BUILD_LIST" ]; then
@@ -174,11 +178,11 @@ jobs:
           echo "=== 2. 逐项验证安装、+v3 版本号与 AVX2 (%ymm) 指令 ==="
           for pkg in $BUILD_LIST; do
             case "$pkg" in
-              zlib-ng)
-                DEBIAN_FRONTEND=noninteractive apt-get install -y libz-ng2
-                dpkg-query -W -f='${Package} ${Version}\n' libz-ng2 | grep "+v3"
-                [ "$(objdump -d /usr/lib/x86_64-linux-gnu/libz-ng.so.2 | grep -c '%ymm' || true)" -gt 0 ]
-                echo "✅ libz-ng2 验证通过！"
+              zlib)
+                DEBIAN_FRONTEND=noninteractive apt-get install -y zlib1g
+                dpkg-query -W -f='${Package} ${Version}\n' zlib1g | grep "+v3"
+                [ "$(objdump -d /usr/lib/x86_64-linux-gnu/libz.so.1 | grep -c '%ymm' || true)" -gt 0 ]
+                echo "✅ zlib1g 验证通过！"
                 ;;
               libzstd)
                 DEBIAN_FRONTEND=noninteractive apt-get install -y libzstd1 zstd
