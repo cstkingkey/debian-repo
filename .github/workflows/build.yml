@@ -16,8 +16,9 @@ permissions:
   contents: write
 
 env:
-  PACKAGES: "zlib libzstd brotli pcre2 sqlite3 nginx openssh"
+  PACKAGES: "zlib libzstd brotli pcre2 sqlite3 nginx openssh passt crun jq curl nftables"
   DEB_HOST: "deb.debian.org"
+
 
 jobs:
   check-versions:
@@ -231,6 +232,41 @@ jobs:
                 [ "$(objdump -d /usr/sbin/sshd | grep -c '%ymm' || true)" -gt 0 ]
                 ssh -V && mkdir -p /run/sshd && /usr/sbin/sshd -t
                 echo "✅ openssh 验证通过！"
+                ;;
+              passt)
+                DEBIAN_FRONTEND=noninteractive apt-get install -y passt
+                dpkg-query -W -f='${Package} ${Version}\n' passt | grep "+v3"
+                [ "$(objdump -d /usr/bin/pasta | grep -c '%ymm' || true)" -gt 0 ]
+                pasta --version
+                echo "✅ passt (pasta) 验证通过！"
+                ;;
+              crun)
+                DEBIAN_FRONTEND=noninteractive apt-get install -y crun
+                dpkg-query -W -f='${Package} ${Version}\n' crun | grep "+v3"
+                [ "$(objdump -d /usr/bin/crun | grep -c '%ymm' || true)" -gt 0 ]
+                crun --version
+                echo "✅ crun 验证通过！"
+                ;;
+              jq)
+                DEBIAN_FRONTEND=noninteractive apt-get install -y jq
+                dpkg-query -W -f='${Package} ${Version}\n' jq | grep "+v3"
+                [ "$(objdump -d /usr/bin/jq | grep -c '%ymm' || true)" -gt 0 ]
+                jq --version
+                echo "✅ jq 验证通过！"
+                ;;
+              curl)
+                DEBIAN_FRONTEND=noninteractive apt-get install -y curl
+                dpkg-query -W -f='${Package} ${Version}\n' curl | grep "+v3"
+                [ "$(objdump -d /usr/lib/x86_64-linux-gnu/libcurl.so.4 | grep -c '%ymm' || true)" -gt 0 ]
+                curl --version
+                echo "✅ curl 验证通过！"
+                ;;
+              nftables)
+                DEBIAN_FRONTEND=noninteractive apt-get install -y nftables
+                dpkg-query -W -f='${Package} ${Version}\n' nftables | grep "+v3"
+                [ "$(objdump -d /usr/lib/x86_64-linux-gnu/libnftables.so.1 | grep -c '%ymm' || true)" -gt 0 ]
+                nft --version
+                echo "✅ nftables 验证通过！"
                 ;;
             esac
           done
