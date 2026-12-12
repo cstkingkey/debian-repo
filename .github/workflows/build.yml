@@ -271,14 +271,14 @@ jobs:
                 echo "✅ jq & libjq1 验证通过！"
                 ;;
               curl)
-                DEBIAN_FRONTEND=noninteractive apt-get install -y curl
+                DEBIAN_FRONTEND=noninteractive apt-get install -y -t trixie-backports curl
                 dpkg-query -W -f='${Package} ${Version}\n' curl | grep "+v3"
                 [ "$(objdump -d /usr/lib/x86_64-linux-gnu/libcurl.so.4 | grep -c '%ymm' || true)" -gt 0 ]
                 curl --version
                 echo "✅ curl 验证通过！"
                 ;;
               nftables)
-                DEBIAN_FRONTEND=noninteractive apt-get install -y nftables
+                DEBIAN_FRONTEND=noninteractive apt-get install -y -t trixie-backports nftables
                 dpkg-query -W -f='${Package} ${Version}\n' nftables | grep "+v3"
                 [ "$(objdump -d /usr/lib/x86_64-linux-gnu/libnftables.so.1 | grep -c '%ymm' || true)" -gt 0 ]
                 nft --version
