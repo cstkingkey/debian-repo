@@ -172,18 +172,34 @@ jobs:
       - name: 🧪 在纯净环境中模拟真实 apt install 与 AVX2 指令/功能验证
         env:
           BUILD_LIST: ${{ needs.check-versions.outputs.build_list }}
+          DEB_HOST: "deb.debian.org"
         run: |
           set -euo pipefail
+          # 1. 启用 trixie-backports 源，以便解析 curl / openssh 等 backports 构建产物的运行期依赖
+          cat << EOF > /etc/apt/sources.list.d/trixie-backports.sources
+          Types: deb
+          URIs: http://${DEB_HOST}/debian
+          Suites: trixie-backports
+          Components: main
+          Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+          EOF
+
           apt-get update
           apt-get install -y --no-install-recommends dpkg-dev binutils
 
-          echo "=== 1. 构建本地临时 APT 源索引 ==="
+          echo "=== 2. 构建本地临时 APT 源索引并锁定最高优先级 ==="
           cd /tmp/local-apt
           dpkg-scanpackages . /dev/null | gzip -9c > Packages.gz
           echo "deb [trusted=yes] file:///tmp/local-apt ./" > /etc/apt/sources.list.d/local-v3-test.list
+          cat << 'EOF' > /etc/apt/preferences.d/local-v3-test.pref
+          Package: *
+          Pin: origin ""
+          Pin-Priority: 900
+          EOF
           apt-get update
+   
 
-          echo "=== 2. 逐项验证安装、+v3 版本号与 AVX2 (%ymm) 指令 ==="
+          echo "=== 3. 逐项验证安装、+v3 版本号与 AVX2 (%ymm) 指令 ==="
           for pkg in $BUILD_LIST; do
             case "$pkg" in
               zlib)
