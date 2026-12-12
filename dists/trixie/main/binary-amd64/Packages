@@ -22,6 +22,85 @@ Description: lossless compression algorithm and format (command line utility)
  .
  This package installs a command line utility.
 
+Package: crun
+Version: 1.21-1+v31
+Architecture: amd64
+Maintainer: Faidon Liambotis <paravoid@debian.org>
+Installed-Size: 2215
+Depends: libc6 (>= 2.38), libcap2 (>= 1:2.10), libseccomp2 (>= 2.3.0), libsystemd0 (>= 246), libyajl2 (>= 2.0.4)
+Recommends: libcriu2
+Suggests: libwasmedge0
+Filename: dists/trixie/main/binary-amd64/crun_1.21-1+v31_amd64.deb
+Size: 394928
+MD5sum: bb0a2f5486cf2d995c2af4cd60c54220
+SHA1: 1aa4a4d2cc2637f977a1d3b13efb509b088d5ce7
+SHA256: 945aad7f8a1527102f431e83b1b2f5c5f0d0aaa9a759693c5e03e2178d6f0a64
+Section: admin
+Priority: optional
+Homepage: https://github.com/containers/crun
+Description: lightweight OCI runtime for running containers
+ crun is a command line program for running Linux containers that follow the
+ Open Container Initiative (OCI) format. It is alternative to runc, but fully
+ written in C, and focused on being fast and low-memory.
+ .
+ As an OCI runtime, crun is low-level and primarily intended to be used through
+ a container engine, such as podman, docker, and containerd.
+
+Package: curl
+Version: 8.23.0-2~bpo13+1+v31
+Architecture: amd64
+Maintainer: Debian Curl Maintainers <team+curl@tracker.debian.org>
+Installed-Size: 522
+Depends: libcurl4t64 (= 8.23.0-2~bpo13+1+v31), libc6 (>= 2.34), zlib1g (>= 1:1.1.4)
+Recommends: bash-completion
+Filename: dists/trixie/main/binary-amd64/curl_8.23.0-2~bpo13+1+v31_amd64.deb
+Size: 292044
+MD5sum: e4fc2d1afb7503884b973fae16b464df
+SHA1: 57270acab8af159953de49add3172c617c40bc63
+SHA256: 7e4e0b4f6f6b28b30c8dcf7273ce8502a729bac799ba6827a3b925d3c96b7f36
+Section: web
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://curl.se/
+Description: command line tool for transferring data with URL syntax
+ curl is a command line tool for transferring data with URL syntax, supporting
+ DICT, FILE, FTP, FTPS, GOPHER, HTTP, HTTPS, IMAP, IMAPS, LDAP, LDAPS, POP3,
+ POP3S, RTMP, RTSP, SCP, SFTP, SMTP, SMTPS, TELNET and TFTP.
+ .
+ curl supports SSL certificates, HTTP POST, HTTP PUT, FTP uploading, HTTP form
+ based upload, proxies, cookies, user+password authentication (Basic, Digest,
+ NTLM, Negotiate, kerberos...), file transfer resume, proxy tunneling and a
+ busload of other useful tricks.
+
+Package: jq
+Version: 1.7.1-6+deb13u4+v31
+Architecture: amd64
+Maintainer: ChangZhuo Chen (陳昌倬) <czchen@debian.org>
+Installed-Size: 125
+Depends: libc6 (>= 2.38), libjq1 (= 1.7.1-6+deb13u4+v31)
+Filename: dists/trixie/main/binary-amd64/jq_1.7.1-6+deb13u4+v31_amd64.deb
+Size: 79228
+MD5sum: cbd3fba9358dc8f9e1c3931ca70d2f2d
+SHA1: 1f8f8107f675b9c6f56475d44dc4cf7569066481
+SHA256: 8e32ff166d38b39ab2071fb06c8298efcb4bc4141cceec2a9c41d8f2415320e7
+Section: utils
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://jqlang.github.io/jq
+Description: lightweight and flexible command-line JSON processor
+ jq is like sed for JSON data – you can use it to slice
+ and filter and map and transform structured data with
+ the same ease that sed, awk, grep and friends let you
+ play with text.
+ .
+ It is written in portable C, and it has minimal runtime
+ dependencies.
+ .
+ jq can mangle the data format that you have into the
+ one that you want with very little effort, and the
+ program to do so is often shorter and simpler than
+ you’d expect.
+
 Package: lemon
 Source: sqlite3
 Version: 3.46.1-7+deb13u2+v31
@@ -150,6 +229,268 @@ Description: library implementing brotli encoder and decoder (shared libraries)
  .
  This package installs shared libraries.
 
+Package: libcurl3t64-gnutls
+Source: curl
+Version: 8.23.0-2~bpo13+1+v31
+Architecture: amd64
+Maintainer: Debian Curl Maintainers <team+curl@tracker.debian.org>
+Installed-Size: 38
+Depends: libcurl4-gnutls (>= 8.23.0-2~bpo13+1+v31)
+Filename: dists/trixie/main/binary-amd64/libcurl3t64-gnutls_8.23.0-2~bpo13+1+v31_amd64.deb
+Size: 18360
+MD5sum: 9335d99d1a4a8712e2af1d918abd2961
+SHA1: 32a9f9f159e3713744beee4af23240b5699cf89b
+SHA256: 49ffaa221c4d60e7dfebe1d7594620a9857d374f77802c53addd97aea7531805
+Section: oldlibs
+Priority: optional
+Multi-Arch: same
+Homepage: https://curl.se/
+Description: transitional package for libcurl4-gnutls
+ This is a transitional package.  It can be safely removed.
+
+Package: libcurl4-doc
+Source: curl
+Version: 8.23.0-2~bpo13+1+v31
+Architecture: all
+Maintainer: Debian Curl Maintainers <team+curl@tracker.debian.org>
+Installed-Size: 1811
+Filename: dists/trixie/main/binary-amd64/libcurl4-doc_8.23.0-2~bpo13+1+v31_all.deb
+Size: 929228
+MD5sum: 0339ffe90179e14769857451e0ca9516
+SHA1: e63d7180413251322393fb75706d28e74ceb90ef
+SHA256: 8eaa1d05c21923903df1f5afde315d0bcf563ec6bab6efb3d4dcbb7b04e3cce5
+Section: doc
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://curl.se/
+Description: documentation for libcurl
+ libcurl is an easy-to-use client-side URL transfer library, supporting DICT,
+ FILE, FTP, FTPS, GOPHER, HTTP, HTTPS, IMAP, IMAPS, LDAP, LDAPS, POP3, POP3S,
+ RTMP, RTSP, SCP, SFTP, SMTP, SMTPS, TELNET and TFTP.
+ .
+ libcurl supports SSL certificates, HTTP POST, HTTP PUT, FTP uploading, HTTP
+ form based upload, proxies, cookies, user+password authentication (Basic,
+ Digest, NTLM, Negotiate, Kerberos), file transfer resume, http proxy tunneling
+ and more!
+ .
+ libcurl is free, thread-safe, IPv6 compatible, feature rich, well supported,
+ fast, thoroughly documented and is already used by many known, big and
+ successful companies and numerous applications.
+ .
+ This package provides the documentation files for libcurl.
+
+Package: libcurl4-gnutls
+Source: curl
+Version: 8.23.0-2~bpo13+1+v31
+Architecture: amd64
+Maintainer: Debian Curl Maintainers <team+curl@tracker.debian.org>
+Installed-Size: 1229
+Depends: libnghttp3-9 (>= 1.11.0~), libngtcp2-16 (>= 1.20.0), libbrotli1 (>= 0.6.0), libc6 (>= 2.34), libgnutls30t64 (>= 3.8.6), libgssapi-krb5-2 (>= 1.17), libidn2-0 (>= 2.0.0), libldap2 (>= 2.6.2), libnettle8t64, libnghttp2-14 (>= 1.50.0), libngtcp2-crypto-gnutls8 (>= 1.22.0), libpsl5t64 (>= 0.16.0), libssh2-1t64 (>= 1.11.1), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.2.3.4)
+Recommends: ca-certificates
+Breaks: libcurl3t64-gnutls (<< 8.20.0-3~)
+Replaces: libcurl3t64-gnutls (<< 8.20.0-3~)
+Filename: dists/trixie/main/binary-amd64/libcurl4-gnutls_8.23.0-2~bpo13+1+v31_amd64.deb
+Size: 473840
+MD5sum: 7bcbbed900c3b90e359641edcea7cf01
+SHA1: ed9281adf29250046cd954f832fdb10304cfb570
+SHA256: 28b50fecffbc30be11afb89a39f89b5ea706fca4f18c110bfb13bb43fa8e6055
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://curl.se/
+Description: easy-to-use client-side URL transfer library (GnuTLS flavour)
+ libcurl is an easy-to-use client-side URL transfer library, supporting DICT,
+ FILE, FTP, FTPS, GOPHER, HTTP, HTTPS, IMAP, IMAPS, LDAP, LDAPS, POP3, POP3S,
+ RTMP, RTSP, SCP, SFTP, SMTP, SMTPS, TELNET and TFTP.
+ .
+ libcurl supports SSL certificates, HTTP POST, HTTP PUT, FTP uploading, HTTP
+ form based upload, proxies, cookies, user+password authentication (Basic,
+ Digest, NTLM, Negotiate, Kerberos), file transfer resume, http proxy tunneling
+ and more!
+ .
+ libcurl is free, thread-safe, IPv6 compatible, feature rich, well supported,
+ fast, thoroughly documented and is already used by many known, big and
+ successful companies and numerous applications.
+ .
+ SSL support is provided by GnuTLS.
+
+Package: libcurl4-gnutls-dev
+Source: curl
+Version: 8.23.0-2~bpo13+1+v31
+Architecture: amd64
+Maintainer: Debian Curl Maintainers <team+curl@tracker.debian.org>
+Installed-Size: 2662
+Depends: libbrotli-dev, libcurl4-gnutls (= 8.23.0-2~bpo13+1+v31), libgnutls28-dev, libidn2-dev, libkrb5-dev, libldap-dev, libnghttp2-dev, libnghttp3-dev (>= 1.11.0~), libngtcp2-crypto-gnutls-dev (>= 1.16.0~), libngtcp2-dev (>= 1.16.0~), libpsl-dev, librtmp-dev, libssh2-1-dev, libzstd-dev, zlib1g-dev
+Suggests: dpkg-dev, libcurl4-doc, libidn-dev, pkgconf
+Conflicts: libcurl4-openssl-dev
+Provides: libcurl-dev, libcurl-ssl-dev, libcurl4-dev
+Filename: dists/trixie/main/binary-amd64/libcurl4-gnutls-dev_8.23.0-2~bpo13+1+v31_amd64.deb
+Size: 605664
+MD5sum: 30674726cbd5b0b9c0ca624ca096a1d4
+SHA1: fca9035de244a57eb21355b15f779682fe155784
+SHA256: a5769cf21bc88c541f8cfbb75cb756d16c6548d2ddae938407e20dcb59b4f655
+Section: libdevel
+Priority: optional
+Multi-Arch: same
+Homepage: https://curl.se/
+Description: development files and documentation for libcurl (GnuTLS flavour)
+ libcurl is an easy-to-use client-side URL transfer library, supporting DICT,
+ FILE, FTP, FTPS, GOPHER, HTTP, HTTPS, IMAP, IMAPS, LDAP, LDAPS, POP3, POP3S,
+ RTMP, RTSP, SCP, SFTP, SMTP, SMTPS, TELNET and TFTP.
+ .
+ libcurl supports SSL certificates, HTTP POST, HTTP PUT, FTP uploading, HTTP
+ form based upload, proxies, cookies, user+password authentication (Basic,
+ Digest, NTLM, Negotiate, Kerberos), file transfer resume, http proxy tunneling
+ and more!
+ .
+ libcurl is free, thread-safe, IPv6 compatible, feature rich, well supported,
+ fast, thoroughly documented and is already used by many known, big and
+ successful companies and numerous applications.
+ .
+ This package provides the development files (ie. includes, static library,
+ manual pages) that allow one to build software which uses libcurl.
+ .
+ SSL support is provided by GnuTLS.
+
+Package: libcurl4-openssl-dev
+Source: curl
+Version: 8.23.0-2~bpo13+1+v31
+Architecture: amd64
+Maintainer: Debian Curl Maintainers <team+curl@tracker.debian.org>
+Installed-Size: 2674
+Depends: libbrotli-dev, libcurl4t64 (= 8.23.0-2~bpo13+1+v31), libidn2-dev, libkrb5-dev, libldap-dev, libnghttp2-dev, libnghttp3-dev (>= 1.11.0~), libngtcp2-crypto-ossl-dev (>= 1.16.0~), libngtcp2-dev (>= 1.16.0~), libpsl-dev, librtmp-dev, libssh2-1-dev, libssl-dev, libzstd-dev, zlib1g-dev
+Suggests: dpkg-dev, libcurl4-doc, libidn-dev, pkgconf
+Conflicts: libcurl4-gnutls-dev, libssl1.0-dev
+Provides: libcurl-dev, libcurl-ssl-dev, libcurl3-dev, libcurl3-openssl-dev, libcurl4-dev
+Filename: dists/trixie/main/binary-amd64/libcurl4-openssl-dev_8.23.0-2~bpo13+1+v31_amd64.deb
+Size: 610384
+MD5sum: af9d10e18527e30896ef98913d44f531
+SHA1: cf2fc1a32679bab2c364dc976a642287fea80ab5
+SHA256: a06e99f68d292473fa2596ecde6cb7aa09fb194613cf2087f5cfc32e15ff64e1
+Section: libdevel
+Priority: optional
+Multi-Arch: same
+Homepage: https://curl.se/
+Description: development files and documentation for libcurl (OpenSSL flavour)
+ libcurl is an easy-to-use client-side URL transfer library, supporting DICT,
+ FILE, FTP, FTPS, GOPHER, HTTP, HTTPS, IMAP, IMAPS, LDAP, LDAPS, POP3, POP3S,
+ RTMP, RTSP, SCP, SFTP, SMTP, SMTPS, TELNET and TFTP.
+ .
+ libcurl supports SSL certificates, HTTP POST, HTTP PUT, FTP uploading, HTTP
+ form based upload, proxies, cookies, user+password authentication (Basic,
+ Digest, NTLM, Negotiate, Kerberos), file transfer resume, http proxy tunneling
+ and more!
+ .
+ libcurl is free, thread-safe, IPv6 compatible, feature rich, well supported,
+ fast, thoroughly documented and is already used by many known, big and
+ successful companies and numerous applications.
+ .
+ This package provides the development files (ie. includes, static library,
+ manual pages) that allow one to build software which uses libcurl.
+ .
+ SSL support is provided by OpenSSL.
+
+Package: libcurl4t64
+Source: curl
+Version: 8.23.0-2~bpo13+1+v31
+Architecture: amd64
+Maintainer: Debian Curl Maintainers <team+curl@tracker.debian.org>
+Installed-Size: 1242
+Depends: libnghttp3-9 (>= 1.11.0~), libngtcp2-16 (>= 1.20.0), libbrotli1 (>= 0.6.0), libc6 (>= 2.34), libgssapi-krb5-2 (>= 1.17), libidn2-0 (>= 2.0.0), libldap2 (>= 2.6.2), libnghttp2-14 (>= 1.50.0), libngtcp2-crypto-ossl0 (>= 1.22.0), libpsl5t64 (>= 0.16.0), libssh2-1t64 (>= 1.11.1), libssl3t64 (>= 3.5.0), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.2.3.4)
+Recommends: ca-certificates
+Conflicts: libcurl3
+Breaks: libcurl4 (<< 8.23.0-2~bpo13+1+v31)
+Replaces: libcurl3, libcurl4
+Provides: libcurl4 (= 8.23.0-2~bpo13+1+v31)
+Filename: dists/trixie/main/binary-amd64/libcurl4t64_8.23.0-2~bpo13+1+v31_amd64.deb
+Size: 479848
+MD5sum: 0d7d6558ae84fee68b432b050a3bb0a3
+SHA1: 0240c781273b5922a46386c7959ff69f8512f288
+SHA256: 4cb8bfca1eb8f5a563cc42a35796c247f4ea9d1f536fba2f493b883ea783579f
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://curl.se/
+Description: easy-to-use client-side URL transfer library (OpenSSL flavour)
+ libcurl is an easy-to-use client-side URL transfer library, supporting DICT,
+ FILE, FTP, FTPS, GOPHER, HTTP, HTTPS, IMAP, IMAPS, LDAP, LDAPS, POP3, POP3S,
+ RTMP, RTSP, SCP, SFTP, SMTP, SMTPS, TELNET and TFTP.
+ .
+ libcurl supports SSL certificates, HTTP POST, HTTP PUT, FTP uploading, HTTP
+ form based upload, proxies, cookies, user+password authentication (Basic,
+ Digest, NTLM, Negotiate, Kerberos), file transfer resume, http proxy tunneling
+ and more!
+ .
+ libcurl is free, thread-safe, IPv6 compatible, feature rich, well supported,
+ fast, thoroughly documented and is already used by many known, big and
+ successful companies and numerous applications.
+ .
+ SSL support is provided by OpenSSL.
+
+Package: libjq-dev
+Source: jq
+Version: 1.7.1-6+deb13u4+v31
+Architecture: amd64
+Maintainer: ChangZhuo Chen (陳昌倬) <czchen@debian.org>
+Installed-Size: 62
+Depends: libjq1 (= 1.7.1-6+deb13u4+v31)
+Filename: dists/trixie/main/binary-amd64/libjq-dev_1.7.1-6+deb13u4+v31_amd64.deb
+Size: 25420
+MD5sum: 83c0dbd26a7307bc9df3f902d651ea38
+SHA1: 29204f186a810567c13e696cbc1f04ce455c6b61
+SHA256: 70769d41e48165bf1669e6de733da02a2d63cf9a5253409afd85478c802dce55
+Section: libdevel
+Priority: optional
+Multi-Arch: same
+Homepage: https://jqlang.github.io/jq
+Description: lightweight and flexible command-line JSON processor - development files
+ jq is like sed for JSON data – you can use it to slice
+ and filter and map and transform structured data with
+ the same ease that sed, awk, grep and friends let you
+ play with text.
+ .
+ It is written in portable C, and it has minimal runtime
+ dependencies.
+ .
+ jq can mangle the data format that you have into the
+ one that you want with very little effort, and the
+ program to do so is often shorter and simpler than
+ you’d expect.
+ .
+ This package contains the development files.
+
+Package: libjq1
+Source: jq
+Version: 1.7.1-6+deb13u4+v31
+Architecture: amd64
+Maintainer: ChangZhuo Chen (陳昌倬) <czchen@debian.org>
+Installed-Size: 491
+Depends: libc6 (>= 2.39), libonig5 (>= 6.8.1)
+Filename: dists/trixie/main/binary-amd64/libjq1_1.7.1-6+deb13u4+v31_amd64.deb
+Size: 189096
+MD5sum: 167ac0910eceb330ff9c74be413c6d5c
+SHA1: 1698ce2510ba03e2eb608047a796cd79c4af8867
+SHA256: 8358186c3a6627809e045fd3d25a845d9785151982a1b19a20e4eb76372484f5
+Section: utils
+Priority: optional
+Multi-Arch: same
+Homepage: https://jqlang.github.io/jq
+Description: lightweight and flexible command-line JSON processor - shared library
+ jq is like sed for JSON data – you can use it to slice
+ and filter and map and transform structured data with
+ the same ease that sed, awk, grep and friends let you
+ play with text.
+ .
+ It is written in portable C, and it has minimal runtime
+ dependencies.
+ .
+ jq can mangle the data format that you have into the
+ one that you want with very little effort, and the
+ program to do so is often shorter and simpler than
+ you’d expect.
+ .
+ This package contains the shared library.
+
 Package: libminizip-dev
 Source: zlib
 Version: 1:1.3.dfsg+really1.3.1-1+deb13u1+v31
@@ -198,6 +539,66 @@ Description: compression library - minizip library
  viewing, and manipulating zip files.
  .
  This package includes the minizip library.
+
+Package: libnftables-dev
+Source: nftables
+Version: 1.1.3-1+v31
+Architecture: amd64
+Maintainer: Debian Netfilter Packaging Team <team+pkg-netfilter-team@tracker.debian.org>
+Installed-Size: 45
+Depends: libnftables1 (= 1.1.3-1+v31)
+Filename: dists/trixie/main/binary-amd64/libnftables-dev_1.1.3-1+v31_amd64.deb
+Size: 11228
+MD5sum: 4af197c5f6111dd9c9b612881425a9d2
+SHA1: 851dd333725bf0ac0f1cf41750015bfca8e00133
+SHA256: ac2333b25b5282f83d4c82c65bfc6a9adb82fe481fa6b4aac6559989807bf0cc
+Section: libdevel
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.netfilter.org/
+Description: Development files for libnftables
+ This library provides high level semantics to interact with the nftables
+ framework by Netfilter project.
+ .
+ nftables replaces the old popular iptables, ip6tables, arptables and ebtables.
+ .
+ Netfilter software and nftables in particular are used in applications such
+ as Internet connection sharing, firewalls, IP accounting, transparent
+ proxying, advanced routing and traffic control.
+ .
+ A Linux kernel >= 3.13 is required. However, >= 4.14 is recommended.
+ .
+ This package provides development files and static libraries.
+
+Package: libnftables1
+Source: nftables
+Version: 1.1.3-1+v31
+Architecture: amd64
+Maintainer: Debian Netfilter Packaging Team <team+pkg-netfilter-team@tracker.debian.org>
+Installed-Size: 1118
+Depends: libc6 (>= 2.38), libgmp10 (>= 2:6.3.0+dfsg), libjansson4 (>= 2.14), libmnl0 (>= 1.0.3-4~), libnftnl11 (>= 1.2.9), libxtables12 (>= 1.6.0+snapshot20161117)
+Filename: dists/trixie/main/binary-amd64/libnftables1_1.1.3-1+v31_amd64.deb
+Size: 354880
+MD5sum: dd273536a74ae4a4f5d430a1aeb8781c
+SHA1: d68a954fb82a6a447093daf00e2cada6ebd4e1e6
+SHA256: 38bc4e8c5aab561a96072bf6d97a1e4ab5df15dfc46f009499d6505f861279a4
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.netfilter.org/
+Description: Netfilter nftables high level userspace API library
+ This library provides high level semantics to interact with the nftables
+ framework by Netfilter project.
+ .
+ nftables replaces the old popular iptables, ip6tables, arptables and ebtables.
+ .
+ Netfilter software and nftables in particular are used in applications such
+ as Internet connection sharing, firewalls, IP accounting, transparent
+ proxying, advanced routing and traffic control.
+ .
+ A Linux kernel >= 3.13 is required. However, >= 4.14 is recommended.
+ .
+ This package contains the libnftables library.
 
 Package: libnginx-mod-http-geoip
 Source: nginx
@@ -684,6 +1085,37 @@ Description: compression library - minizip tools
  .
  This package includes the minizip and miniunzip tools.
 
+Package: nftables
+Version: 1.1.3-1+v31
+Architecture: amd64
+Maintainer: Debian Netfilter Packaging Team <team+pkg-netfilter-team@tracker.debian.org>
+Installed-Size: 183
+Depends: libnftables1 (= 1.1.3-1+v31), libc6 (>= 2.34), libedit2 (>= 3.1-20130611-0)
+Recommends: netbase
+Suggests: firewalld
+Filename: dists/trixie/main/binary-amd64/nftables_1.1.3-1+v31_amd64.deb
+Size: 73340
+MD5sum: f0b7c201fb16e44c36e67b33737036a4
+SHA1: 9952ae74f75d945b39f26cbfbd770cbd09d610b9
+SHA256: 779a6b4b95f2e906074e6e852887b35755a49c46a2bbb18ede13ad6e606fc8f3
+Section: net
+Priority: important
+Homepage: https://www.netfilter.org/
+Description: Program to control packet filtering rules by Netfilter project
+ This software provides an in-kernel packet classification framework that is
+ based on a network-specific Virtual Machine (VM) and the nft userspace
+ command line tool. The nftables framework reuses the existing Netfilter
+ subsystems such as the existing hook infrastructure, the connection tracking
+ system, NAT, userspace queueing and logging subsystem.
+ .
+ nftables replaces the old popular iptables, ip6tables, arptables and ebtables.
+ .
+ Netfilter software and nftables in particular are used in applications such
+ as Internet connection sharing, firewalls, IP accounting, transparent
+ proxying, advanced routing and traffic control.
+ .
+ A Linux kernel >= 3.13 is required. However, >= 4.14 is recommended.
+
 Package: nginx
 Version: 1.26.3-3+deb13u12+v31
 Architecture: amd64
@@ -1103,6 +1535,33 @@ Description: OpenSSH regression tests
  intended for use with the autopkgtest system, though can also be run
  directly using /usr/lib/openssh/regress/run-tests.
 
+Package: passt
+Version: 0.0~git20260728.f8df3f1-1~bpo13+1+v31
+Architecture: amd64
+Maintainer: Stefano Brivio <sbrivio@redhat.com>
+Installed-Size: 943
+Depends: libc6 (>= 2.38)
+Suggests: apparmor
+Filename: dists/trixie/main/binary-amd64/passt_0.0~git20260728.f8df3f1-1~bpo13+1+v31_amd64.deb
+Size: 289592
+MD5sum: f879c0cf650bcd4cd7adecb6d3a0b537
+SHA1: 5a957b56821de35c89d198d23aeb76bd6b4488ed
+SHA256: 4147cdf9b34710c577b08f5fd3eb02c8a4eca5de674e57caa9175d3b606dcddb
+Section: net
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://passt.top/
+Description: user-mode networking daemons for virtual machines and namespaces
+ passt implements a translation layer between a Layer-2 network interface and
+ native Layer-4 sockets (TCP, UDP, ICMP/ICMPv6 echo) on a host. It doesn't
+ require any capabilities or privileges, and it can be used as a simple
+ replacement for Slirp.
+ .
+ pasta (same binary as passt, different command) offers equivalent
+ functionality, for network namespaces: traffic is forwarded using a tap
+ interface inside the namespace, without the need to create further interfaces
+ on the host, hence not requiring any capabilities or privileges.
+
 Package: pcre2-utils
 Source: pcre2
 Version: 10.46-1~deb13u3+v31
@@ -1154,6 +1613,35 @@ Description: lossless compression algorithm and format (Python 3 version)
  deflate but offers more dense compression.
  .
  This package installs a Python 3 module.
+
+Package: python3-nftables
+Source: nftables
+Version: 1.1.3-1+v31
+Architecture: amd64
+Maintainer: Debian Netfilter Packaging Team <team+pkg-netfilter-team@tracker.debian.org>
+Installed-Size: 64
+Depends: libnftables1 (= 1.1.3-1+v31), python3-jsonschema, python3:any
+Filename: dists/trixie/main/binary-amd64/python3-nftables_1.1.3-1+v31_amd64.deb
+Size: 14168
+MD5sum: a00c72141a8d77c326564abb4a6e5749
+SHA1: 878f0babbbcb670e9a5df96244442f7b9c5a02d0
+SHA256: 9ffb98a890b1382f7f1fe6a2c14ec3e8cf48b14fdc7b4948eb0b2a76ef5ab6f3
+Section: python
+Priority: optional
+Homepage: https://www.netfilter.org/
+Description: nftables/libnftables python3 module
+ The libnftables library provides high level semantics to interact with the
+ nftables framework by the Netfilter project.
+ .
+ nftables replaces the old popular iptables, ip6tables, arptables and ebtables.
+ .
+ Netfilter software and nftables in particular are used in applications such
+ as Internet connection sharing, firewalls, IP accounting, transparent
+ proxying, advanced routing and traffic control.
+ .
+ A Linux kernel >= 3.13 is required. However, >= 4.14 is recommended.
+ .
+ This package contains the libnftables python3 bindings.
 
 Package: sqlite3
 Version: 3.46.1-7+deb13u2+v31
