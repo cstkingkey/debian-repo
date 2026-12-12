@@ -65,7 +65,7 @@ jobs:
               echo "[$pkg] 未找到源码包，跳过。"
               continue
             fi
-            TARGET_VER="${UPSTREAM_VER}+v3"
+            TARGET_VER="${UPSTREAM_VER}+v31"
             echo "[$pkg] 上游最高版本 (含 backports): $UPSTREAM_VER -> 目标版本: $TARGET_VER"
 
             if [ "$FORCE" = "true" ] || ! echo "$EXISTING_PKGS" | grep -qF "Version: ${TARGET_VER}"; then
