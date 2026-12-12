@@ -40,7 +40,10 @@ jobs:
           FORCE: ${{ inputs.force_build }}
         run: |
           set -euo pipefail
+          # 1. 开启 deb-src
           sed -i 's/^Types: deb$/Types: deb deb-src/' /etc/apt/sources.list.d/debian.sources
+          # 2. 同时启用 trixie-updates 常规更新源
+          sed -i 's/^Suites: trixie$/Suites: trixie trixie-updates/' /etc/apt/sources.list.d/debian.sources
           cat << EOF > /etc/apt/sources.list.d/trixie-backports.sources
           Types: deb deb-src
           URIs: http://${DEB_HOST}/debian
@@ -91,7 +94,10 @@ jobs:
       - name: 配置全局 x86-64-v3 编译标志与启用 trixie-backports 源码源
         run: |
           set -euo pipefail
+          # 1. 开启 deb-src
           sed -i 's/^Types: deb$/Types: deb deb-src/' /etc/apt/sources.list.d/debian.sources
+          # 2. 同时启用 trixie-updates 常规更新源
+          sed -i 's/^Suites: trixie$/Suites: trixie trixie-updates/' /etc/apt/sources.list.d/debian.sources
           cat << EOF > /etc/apt/sources.list.d/trixie-backports.sources
           Types: deb deb-src
           URIs: http://${DEB_HOST}/debian
@@ -124,8 +130,9 @@ jobs:
             cd /tmp/srcbuild
             rm -rf "${pkg}"*
 
-            if apt-cache showsrc -t trixie-backports "$pkg" >/dev/null 2>&1; then
-              echo ">>> 命中 trixie-backports 源，使用 -t trixie-backports 构建"
+            # 精准检测该源码包是否确实存在于 trixie-backports（优先尝试 -t trixie-backports，失败则回退主源）
+            if apt-cache showsrc "$pkg" 2>/dev/null | awk '/^Version:/ {print $2}' | grep -q "~bpo13"; then
+              echo ">>> 确认命中 trixie-backports 源，使用 -t trixie-backports 构建"
               DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -t trixie-backports "$pkg"
               apt-get source -t trixie-backports "$pkg"
             else
