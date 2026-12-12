@@ -1,0 +1,1345 @@
+Package: brotli
+Version: 1.1.0-2+deb13u1+v31
+Architecture: amd64
+Maintainer: Tomasz Buchert <tomasz@debian.org>
+Installed-Size: 176
+Depends: libbrotli1 (>= 1.1.0), libc6 (>= 2.34)
+Filename: dists/trixie/main/binary-amd64/brotli_1.1.0-2+deb13u1+v31_amd64.deb
+Size: 71268
+MD5sum: 4ab068b0505f168f156ba8d4ddd84638
+SHA1: 3522b5e2f757335a0b44501281d0e860efbadb04
+SHA256: 85201c17401ffff8dc7716cc8c0530852bf5f1e1e4fd6f667c9dc5fdf68db665
+Section: utils
+Priority: optional
+Homepage: https://github.com/google/brotli
+Description: lossless compression algorithm and format (command line utility)
+ Brotli is a generic-purpose lossless compression algorithm
+ that compresses data using a combination of a modern variant
+ of the LZ77 algorithm, Huffman coding and 2nd order context modeling,
+ with a compression ratio comparable to the best currently available
+ general-purpose compression methods. It is similar in speed with
+ deflate but offers more dense compression.
+ .
+ This package installs a command line utility.
+
+Package: lemon
+Source: sqlite3
+Version: 3.46.1-7+deb13u2+v31
+Architecture: amd64
+Maintainer: Laszlo Boszormenyi (GCS) <gcs@debian.org>
+Installed-Size: 428
+Depends: libc6 (>= 2.34)
+Filename: dists/trixie/main/binary-amd64/lemon_3.46.1-7+deb13u2+v31_amd64.deb
+Size: 304284
+MD5sum: 87eb25801bdce454a2fa0af2ef608ae5
+SHA1: 732f23e55a9c30f937e75bf169c15c9ddee39c60
+SHA256: 2dedf712753c72114547d93ed883e2a1520a610d36bad33fb85aa76b5ecb6724
+Section: devel
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://www.sqlite.org/
+Description: LALR(1) Parser Generator for C or C++
+ Lemon is an LALR(1) parser generator for C or C++. It does the same
+ job as bison and yacc. But lemon is not another bison or yacc
+ clone. It uses a different grammar syntax which is designed to reduce
+ the number of coding errors. Lemon also uses a more sophisticated
+ parsing engine that is faster than yacc and bison and which is both
+ reentrant and thread-safe. Furthermore, Lemon implements features
+ that can be used to eliminate resource leaks, making is suitable for
+ use in long-running programs such as graphical user interfaces or
+ embedded controllers.
+
+Package: lib32z1
+Source: zlib
+Version: 1:1.3.dfsg+really1.3.1-1+deb13u1+v31
+Architecture: amd64
+Maintainer: Mark Brown <broonie@debian.org>
+Installed-Size: 170
+Depends: libc6-i386 (>= 2.4)
+Conflicts: libc6-i386 (<= 2.9-18)
+Replaces: ia32-libs (<< 1.5)
+Filename: dists/trixie/main/binary-amd64/lib32z1_1.3.dfsg+really1.3.1-1+deb13u1+v31_amd64.deb
+Size: 88688
+MD5sum: 727a81a383034acfcd8a808e7bbd80e7
+SHA1: af67d9459a7ede5c79b8ef53c50521a109af055b
+SHA256: deb1c7dbbe441df8ac49bfc94d04092fa4592d295f725fb8e0ad5b1a1267f39e
+Section: libs
+Priority: optional
+Homepage: http://zlib.net/
+Description: compression library - 32 bit runtime
+ zlib is a library implementing the deflate compression method found
+ in gzip and PKZIP.  This package includes a 32 bit version of the
+ shared library.
+
+Package: lib32z1-dev
+Source: zlib
+Version: 1:1.3.dfsg+really1.3.1-1+deb13u1+v31
+Architecture: amd64
+Maintainer: Mark Brown <broonie@debian.org>
+Installed-Size: 189
+Depends: lib32z1 (= 1:1.3.dfsg+really1.3.1-1+deb13u1+v31), zlib1g-dev (= 1:1.3.dfsg+really1.3.1-1+deb13u1+v31), lib32c-dev
+Conflicts: libc6-i386 (<= 2.9-18)
+Replaces: ia32-libs-dev (<< 1.5)
+Provides: lib32z-dev
+Filename: dists/trixie/main/binary-amd64/lib32z1-dev_1.3.dfsg+really1.3.1-1+deb13u1+v31_amd64.deb
+Size: 91628
+MD5sum: 25392f7365f04ef7ea0a935ac7b3442d
+SHA1: 43b2a7889812fd09b468383cb8ded95c00fb6ac1
+SHA256: 6c0c2fa98063608e330fed1d084bdc90f211b10e3b4e56f9440a14940a2f9b41
+Section: libdevel
+Priority: optional
+Homepage: http://zlib.net/
+Description: compression library - 32 bit - DO NOT USE EXCEPT FOR PACKAGING
+ zlib is a library implementing the deflate compression method found
+ in gzip and PKZIP.  This package includes the development support
+ files for building 32 bit applications.
+ .
+ This package should ONLY be used for building packages, users who do
+ not need to build packages should use multiarch to install the relevant
+ runtime.
+
+Package: libbrotli-dev
+Source: brotli
+Version: 1.1.0-2+deb13u1+v31
+Architecture: amd64
+Maintainer: Tomasz Buchert <tomasz@debian.org>
+Installed-Size: 1101
+Depends: libbrotli1 (= 1.1.0-2+deb13u1+v31)
+Filename: dists/trixie/main/binary-amd64/libbrotli-dev_1.1.0-2+deb13u1+v31_amd64.deb
+Size: 347244
+MD5sum: 40981df96ef7fe638da4423de0cafc03
+SHA1: 267517dd0047b0bd960f9a6062c1be90ac175edb
+SHA256: f13fab1d82c0c7dd09ce221578b7a6fb1986cc9e1d42603c20cf3b501ef7f5c1
+Section: libdevel
+Priority: optional
+Multi-Arch: same
+Homepage: https://github.com/google/brotli
+Description: library implementing brotli encoder and decoder (development files)
+ Brotli is a generic-purpose lossless compression algorithm
+ that compresses data using a combination of a modern variant
+ of the LZ77 algorithm, Huffman coding and 2nd order context modeling,
+ with a compression ratio comparable to the best currently available
+ general-purpose compression methods. It is similar in speed with
+ deflate but offers more dense compression.
+ .
+ This package installs development files.
+
+Package: libbrotli1
+Source: brotli
+Version: 1.1.0-2+deb13u1+v31
+Architecture: amd64
+Maintainer: Tomasz Buchert <tomasz@debian.org>
+Installed-Size: 953
+Depends: libc6 (>= 2.29)
+Filename: dists/trixie/main/binary-amd64/libbrotli1_1.1.0-2+deb13u1+v31_amd64.deb
+Size: 335988
+MD5sum: 7ae5359ae35c4708ca4e08d5e367b01a
+SHA1: 18e98b3e0c464bd4aa2296df5df96a57266f404e
+SHA256: b8d793df17ee77633fd1f6a14752a938b2539397cec973a6f352f13beddd00ee
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://github.com/google/brotli
+Description: library implementing brotli encoder and decoder (shared libraries)
+ Brotli is a generic-purpose lossless compression algorithm
+ that compresses data using a combination of a modern variant
+ of the LZ77 algorithm, Huffman coding and 2nd order context modeling,
+ with a compression ratio comparable to the best currently available
+ general-purpose compression methods. It is similar in speed with
+ deflate but offers more dense compression.
+ .
+ This package installs shared libraries.
+
+Package: libminizip-dev
+Source: zlib
+Version: 1:1.3.dfsg+really1.3.1-1+deb13u1+v31
+Architecture: amd64
+Maintainer: Mark Brown <broonie@debian.org>
+Installed-Size: 149
+Depends: libminizip1t64 (= 1:1.3.dfsg+really1.3.1-1+deb13u1+v31)
+Breaks: libkml-dev (<< 1.3.0~r864+git20150723-0fa2f22-1~)
+Replaces: libkml-dev (<< 1.3.0~r864+git20150723-0fa2f22-1~)
+Filename: dists/trixie/main/binary-amd64/libminizip-dev_1.3.dfsg+really1.3.1-1+deb13u1+v31_amd64.deb
+Size: 61408
+MD5sum: 5c96d793a29e77f171d547e9aad0dba8
+SHA1: b3c60704d52a2de951fc0b60b8b1eb36f5d59592
+SHA256: bfab73995a22b064d38904ef3039b523a3f03243c85c8f71a28b2d48cb5ff7a5
+Section: libdevel
+Priority: optional
+Multi-Arch: same
+Homepage: http://zlib.net/
+Description: compression library - minizip development files
+ minizip is a minimalistic library that supports compressing, extracting,
+ viewing, and manipulating zip files.
+ .
+ This package includes development support files for the minizip library.
+
+Package: libminizip1t64
+Source: zlib
+Version: 1:1.3.dfsg+really1.3.1-1+deb13u1+v31
+Architecture: amd64
+Maintainer: Mark Brown <broonie@debian.org>
+Installed-Size: 105
+Depends: libc6 (>= 2.14), zlib1g (>= 1:1.1.4)
+Breaks: libminizip1 (<< 1:1.3.dfsg+really1.3.1-1+deb13u1+v31)
+Replaces: libminizip1
+Provides: libminizip1 (= 1:1.3.dfsg+really1.3.1-1+deb13u1+v31)
+Filename: dists/trixie/main/binary-amd64/libminizip1t64_1.3.dfsg+really1.3.1-1+deb13u1+v31_amd64.deb
+Size: 53732
+MD5sum: b2c4f5e45c42025dd7f04804314091aa
+SHA1: 9444179aab2fb90d8c1ba0a45092e859fed2470c
+SHA256: f7fa47ee33f48a6d41128cb7f5c60f3ee26f76af8172fb3749e0e5f1fa7e99de
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: http://zlib.net/
+Description: compression library - minizip library
+ minizip is a minimalistic library that supports compressing, extracting,
+ viewing, and manipulating zip files.
+ .
+ This package includes the minizip library.
+
+Package: libnginx-mod-http-geoip
+Source: nginx
+Version: 1.26.3-3+deb13u12+v31
+Architecture: amd64
+Maintainer: Debian Nginx Maintainers <pkg-nginx-maintainers@alioth-lists.debian.net>
+Installed-Size: 120
+Depends: nginx-abi-1.26.3-1, libc6 (>= 2.14), libgeoip1t64 (>= 1.6.12)
+Recommends: nginx
+Filename: dists/trixie/main/binary-amd64/libnginx-mod-http-geoip_1.26.3-3+deb13u12+v31_amd64.deb
+Size: 90316
+MD5sum: 327269d8b61cd158d3b047fd5c0e1950
+SHA1: a872747c7e97379534214e73df436efb43e9c918
+SHA256: 253a20c12ef63afbf193839134ac1632d6d450d00b1473add0044ae0271efe29
+Section: httpd
+Priority: optional
+Homepage: https://nginx.org
+Description: GeoIP HTTP module for Nginx
+ The ngx_http_geoip module creates variables with values depending on the
+ client IP address, using the precompiled MaxMind databases.
+ .
+ Those variables include country, region, city, latitude, longitude, postal
+ code, etc.
+
+Package: libnginx-mod-http-image-filter
+Source: nginx
+Version: 1.26.3-3+deb13u12+v31
+Architecture: amd64
+Maintainer: Debian Nginx Maintainers <pkg-nginx-maintainers@alioth-lists.debian.net>
+Installed-Size: 127
+Depends: nginx-abi-1.26.3-1, libc6 (>= 2.14), libgd3 (>= 2.1.0~alpha~)
+Recommends: nginx
+Filename: dists/trixie/main/binary-amd64/libnginx-mod-http-image-filter_1.26.3-3+deb13u12+v31_amd64.deb
+Size: 94264
+MD5sum: 0895792f72c84b1ade4b8c920aec8fb7
+SHA1: 53c004559a9bfc435f682a57ac0d7f1a551d6a8d
+SHA256: bc2fe6353e3bfe5fbf2e70ce57747de5f8c4888b14554312bd88116503414d6f
+Section: httpd
+Priority: optional
+Homepage: https://nginx.org
+Description: HTTP image filter module for Nginx
+ The ngx_http_image_filter module is a filter that transforms images in JPEG,
+ GIF, and PNG formats.
+ .
+ The module supports filters such as rotate, resize, crop, quality, sharpening,
+ interlacing and more.
+
+Package: libnginx-mod-http-perl
+Source: nginx
+Version: 1.26.3-3+deb13u12+v31
+Architecture: amd64
+Maintainer: Debian Nginx Maintainers <pkg-nginx-maintainers@alioth-lists.debian.net>
+Installed-Size: 176
+Depends: nginx-abi-1.26.3-1, perl (>= 5.40.1-6+deb13u1), perlapi-5.40.1, libc6 (>= 2.34), libperl5.40 (>= 5.40.0)
+Recommends: nginx
+Filename: dists/trixie/main/binary-amd64/libnginx-mod-http-perl_1.26.3-3+deb13u12+v31_amd64.deb
+Size: 102608
+MD5sum: f98f841104c4330d08cc6ae5a0333d50
+SHA1: d70c55b29a47d83b54587ac47cf9d549d2e41820
+SHA256: 4fa95f81c076a5c3a8350f168c097fff5d7d76c3df9d9386eb6e61906aef1525
+Section: httpd
+Priority: optional
+Homepage: https://nginx.org
+Description: Perl module for Nginx
+ Embed Perl runtime into nginx.
+ .
+ The ngx_http_perl module is used to implement location and variable handlers
+ in Perl and insert Perl calls into SSI.
+ .
+ Note that this module is marked experimental.
+
+Package: libnginx-mod-http-xslt-filter
+Source: nginx
+Version: 1.26.3-3+deb13u12+v31
+Architecture: amd64
+Maintainer: Debian Nginx Maintainers <pkg-nginx-maintainers@alioth-lists.debian.net>
+Installed-Size: 123
+Depends: nginx-abi-1.26.3-1, libc6 (>= 2.14), libxml2 (>= 2.7.4), libxslt1.1 (>= 1.1.25)
+Recommends: nginx
+Filename: dists/trixie/main/binary-amd64/libnginx-mod-http-xslt-filter_1.26.3-3+deb13u12+v31_amd64.deb
+Size: 92628
+MD5sum: 637a2bfa34e67f450fec7ea4b6ee4211
+SHA1: 906d8c7225080f24a19123a2a5a0d32796a61bb5
+SHA256: 3ac3ae0565af33b6fadfeba79ac9479e3c5f910f480bfbefcd5393cffc02e48d
+Section: httpd
+Priority: optional
+Homepage: https://nginx.org
+Description: XSLT Transformation module for Nginx
+ The ngx_http_xslt_filter module is a filter that transforms XML responses
+ using one or more XSLT stylesheets.
+ .
+ The transformation can be adjusted by setting the relevant configuration
+ parameters.
+
+Package: libnginx-mod-mail
+Source: nginx
+Version: 1.26.3-3+deb13u12+v31
+Architecture: amd64
+Maintainer: Debian Nginx Maintainers <pkg-nginx-maintainers@alioth-lists.debian.net>
+Installed-Size: 218
+Depends: nginx-abi-1.26.3-1, libc6 (>= 2.14)
+Recommends: nginx
+Filename: dists/trixie/main/binary-amd64/libnginx-mod-mail_1.26.3-3+deb13u12+v31_amd64.deb
+Size: 126080
+MD5sum: d8922a0d1a5b52fc2861b7bab56177e5
+SHA1: 1d2db78a9d819f352b353a879532e13520d3e1d8
+SHA256: 47f5237823ad7f26fd8efddda9d15b0058bc91b249c9a4af444fc9d19d9de6ae
+Section: httpd
+Priority: optional
+Homepage: https://nginx.org
+Description: Mail module for Nginx
+ The nginx_mail module adds mail proxy support to nginx.
+ .
+ The module supports proxying all the standard mail protocols such as IMAP,
+ POP3 & SMTP.
+
+Package: libnginx-mod-stream
+Source: nginx
+Version: 1.26.3-3+deb13u12+v31
+Architecture: amd64
+Maintainer: Debian Nginx Maintainers <pkg-nginx-maintainers@alioth-lists.debian.net>
+Installed-Size: 303
+Depends: nginx-abi-1.26.3-1, libc6 (>= 2.33)
+Recommends: nginx
+Filename: dists/trixie/main/binary-amd64/libnginx-mod-stream_1.26.3-3+deb13u12+v31_amd64.deb
+Size: 158452
+MD5sum: 433ef9024ae2e04ad0c0499a05828c72
+SHA1: d17210e091be9ce718e30a13967464517265780c
+SHA256: 984d9a393e7416e3411a42f78f15c28af47e050d19d743464eb2e0c231a66181
+Section: httpd
+Priority: optional
+Homepage: https://nginx.org
+Description: Stream module for Nginx
+ The nginx_stream module adds stream proxy support to nginx.
+ .
+ Stream module supports loadbalancing & proxying to TCP servers. The module
+ also supports ACLs/connection limiting and configuring multiple operational
+ parameters.
+
+Package: libnginx-mod-stream-geoip
+Source: nginx
+Version: 1.26.3-3+deb13u12+v31
+Architecture: amd64
+Maintainer: Debian Nginx Maintainers <pkg-nginx-maintainers@alioth-lists.debian.net>
+Installed-Size: 124
+Depends: nginx-abi-1.26.3-1, libc6 (>= 2.14), libgeoip1t64 (>= 1.6.12), libnginx-mod-stream (= 1.26.3-3+deb13u12+v31)
+Recommends: nginx
+Filename: dists/trixie/main/binary-amd64/libnginx-mod-stream-geoip_1.26.3-3+deb13u12+v31_amd64.deb
+Size: 90044
+MD5sum: 65aef26388a4cd29826b76b663fdca25
+SHA1: 3dd17a21a696f2f7a6045c2d2b4c147571a236e4
+SHA256: fb35a95985d7b290e5824195bcefac875dc32ad2f919021749005ecaa2e6bd4f
+Section: httpd
+Priority: optional
+Homepage: https://nginx.org
+Description: GeoIP Stream module for Nginx
+ The ngx_stream_geoip module creates variables with values depending on the
+ client IP address, using the precompiled MaxMind databases.
+ .
+ Those variables include country, region, city, latitude, longitude, postal
+ code, etc.
+
+Package: libpcre2-16-0
+Source: pcre2
+Version: 10.46-1~deb13u3+v31
+Architecture: amd64
+Maintainer: Matthew Vernon <matthew@debian.org>
+Installed-Size: 773
+Depends: libc6 (>= 2.34)
+Filename: dists/trixie/main/binary-amd64/libpcre2-16-0_10.46-1~deb13u3+v31_amd64.deb
+Size: 307108
+MD5sum: 1d92c1ae58b9dec7f4f8a7ba4661ed06
+SHA1: 846331c09e3f58aafdac2b9ac5949e4d16500b41
+SHA256: cb61d68c9495970828c357d1d3d17afa6e2153d356511efebcb8742fd4c9354a
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://github.com/PCRE2Project/pcre2
+Description: New Perl Compatible Regular Expression Library - 16 bit runtime files
+ This is PCRE2, the new implementation of PCRE, a library of functions
+ to support regular expressions whose syntax and semantics are as
+ close as possible to those of the Perl 5 language. New projects
+ should use this library in preference to the older library,
+ confusingly called pcre3 in Debian.
+ .
+ This package contains the 16 bit runtime library, which operates on
+ UTF-16 input.
+
+Package: libpcre2-32-0
+Source: pcre2
+Version: 10.46-1~deb13u3+v31
+Architecture: amd64
+Maintainer: Matthew Vernon <matthew@debian.org>
+Installed-Size: 729
+Depends: libc6 (>= 2.34)
+Filename: dists/trixie/main/binary-amd64/libpcre2-32-0_10.46-1~deb13u3+v31_amd64.deb
+Size: 289584
+MD5sum: 629ddd636ecadc88b5788742b0990b7e
+SHA1: 99b0c5216eea60746f8839436575856766573d3e
+SHA256: ebd690e5a425c4dd1c6c174eab3d771918e236ee05399b5b6b69808fa242d992
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://github.com/PCRE2Project/pcre2
+Description: New Perl Compatible Regular Expression Library - 32 bit runtime files
+ This is PCRE2, the new implementation of PCRE, a library of functions
+ to support regular expressions whose syntax and semantics are as
+ close as possible to those of the Perl 5 language. New projects
+ should use this library in preference to the older library,
+ confusingly called pcre3 in Debian.
+ .
+ This package contains the 32 bit runtime library, which operates on
+ UTF-32 input.
+
+Package: libpcre2-8-0
+Source: pcre2
+Version: 10.46-1~deb13u3+v31
+Architecture: amd64
+Maintainer: Matthew Vernon <matthew@debian.org>
+Installed-Size: 830
+Depends: libc6 (>= 2.34)
+Filename: dists/trixie/main/binary-amd64/libpcre2-8-0_10.46-1~deb13u3+v31_amd64.deb
+Size: 323940
+MD5sum: d36afb03de5a26993e9daacc8eec5ffd
+SHA1: 9f5c6577c430d6dbc5757f08d6dc29b34cfda2ae
+SHA256: b059198343670655efbc4d50dd3b9beb7100405f7ed83cf653ff1fb6b9a6851f
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://github.com/PCRE2Project/pcre2
+Description: New Perl Compatible Regular Expression Library- 8 bit runtime files
+ This is PCRE2, the new implementation of PCRE, a library of functions
+ to support regular expressions whose syntax and semantics are as
+ close as possible to those of the Perl 5 language. New projects
+ should use this library in preference to the older library,
+ confusingly called pcre3 in Debian.
+ .
+ This package contains the 8 bit runtime library, which operates on
+ ASCII and UTF-8 input.
+
+Package: libpcre2-dev
+Source: pcre2
+Version: 10.46-1~deb13u3+v31
+Architecture: amd64
+Maintainer: Matthew Vernon <matthew@debian.org>
+Installed-Size: 3181
+Depends: libc-dev, libpcre2-8-0 (= 10.46-1~deb13u3+v31), libpcre2-16-0 (= 10.46-1~deb13u3+v31), libpcre2-32-0 (= 10.46-1~deb13u3+v31), libpcre2-posix3 (= 10.46-1~deb13u3+v31)
+Conflicts: libpcre3-dev (<< 2:8.35-8)
+Filename: dists/trixie/main/binary-amd64/libpcre2-dev_10.46-1~deb13u3+v31_amd64.deb
+Size: 926908
+MD5sum: 251e7a93703e195a11c21b5a4ebc6ddc
+SHA1: 93cc90b00b5faf9c5f8efd68a0b59423aa86a40f
+SHA256: 0daec7e2ce7ad013111e409fffb4feb41400f7a7072f4e2041f19be2b01d906e
+Section: libdevel
+Priority: optional
+Multi-Arch: same
+Homepage: https://github.com/PCRE2Project/pcre2
+Description: New Perl Compatible Regular Expression Library - development files
+ This is PCRE2, the new implementation of PCRE, a library of functions
+ to support regular expressions whose syntax and semantics are as
+ close as possible to those of the Perl 5 language. New projects
+ should use this library in preference to the older library,
+ confusingly called pcre3 in Debian.
+ .
+ Unlike the previous version of PCRE, there is no C++ library included
+ with PCRE2. Users who wish to avoid porting their C++ code to use the
+ PCRE2 C API might want to consider the libre2-dev package in Debian
+ which attempts to provide a similar C++ API to that provided by
+ libpcrecpp in previous versions of PCRE.
+ .
+ This package contains the development files, including headers,
+ static libraries, and documentation.
+
+Package: libpcre2-posix3
+Source: pcre2
+Version: 10.46-1~deb13u3+v31
+Architecture: amd64
+Maintainer: Matthew Vernon <matthew@debian.org>
+Installed-Size: 90
+Depends: libc6 (>= 2.4), libpcre2-8-0 (>= 10.22)
+Conflicts: libpcre2-posix0
+Replaces: libpcre2-posix0
+Filename: dists/trixie/main/binary-amd64/libpcre2-posix3_10.46-1~deb13u3+v31_amd64.deb
+Size: 64604
+MD5sum: 77cb0d9583666a56f87c1572faf7a325
+SHA1: 02ba70f1a3aa5cf6cc0883c5785d6a22b59fd777
+SHA256: 181ecefabe5f982b66ab5202bdba69c8bccd77d8284d2e56e08b0b4779035e72
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://github.com/PCRE2Project/pcre2
+Description: New Perl Compatible Regular Expression Library - posix-compatible runtime files
+ This is PCRE2, the new implementation of PCRE, a library of functions
+ to support regular expressions whose syntax and semantics are as
+ close as possible to those of the Perl 5 language. New projects
+ should use this library in preference to the older library,
+ confusingly called pcre3 in Debian.
+ .
+ This package contains the runtime library for the posix-compatible API.
+
+Package: libsqlite3-0
+Source: sqlite3
+Version: 3.46.1-7+deb13u2+v31
+Architecture: amd64
+Maintainer: Laszlo Boszormenyi (GCS) <gcs@debian.org>
+Installed-Size: 1845
+Depends: libc6 (>= 2.38)
+Breaks: crowdsec (<< 1.4), python-migrate (<< 0.11.0-4~), python3-migrate (<< 0.11.0-4~)
+Filename: dists/trixie/main/binary-amd64/libsqlite3-0_3.46.1-7+deb13u2+v31_amd64.deb
+Size: 921548
+MD5sum: a34d3918826407244f283a7062bc5815
+SHA1: bb89d8d78e2281b65b2bc8a278df276521e2980b
+SHA256: 0eaccc678610f7f0dd027a1c14ae9e7adf599147c616831381fe14266eb707fa
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.sqlite.org/
+Description: SQLite 3 shared library
+ SQLite is a C library that implements an SQL database engine.
+ Programs that link with the SQLite library can have SQL database
+ access without running a separate RDBMS process.
+
+Package: libsqlite3-dev
+Source: sqlite3
+Version: 3.46.1-7+deb13u2+v31
+Architecture: amd64
+Maintainer: Laszlo Boszormenyi (GCS) <gcs@debian.org>
+Installed-Size: 3408
+Depends: libsqlite3-0 (= 3.46.1-7+deb13u2+v31), libc-dev
+Suggests: sqlite3-doc
+Filename: dists/trixie/main/binary-amd64/libsqlite3-dev_3.46.1-7+deb13u2+v31_amd64.deb
+Size: 1117296
+MD5sum: 7df8a138c63c6beb3aa2562e26d09325
+SHA1: 815b667b0f40a4d3e568472e13c87595c90df061
+SHA256: b31c93a58908907e09194aee3fc6851a4edeee1079c03a257821412bb912537d
+Section: libdevel
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.sqlite.org/
+Description: SQLite 3 development files
+ SQLite is a C library that implements an SQL database engine.
+ Programs that link with the SQLite library can have SQL database
+ access without running a separate RDBMS process.
+ .
+ This package contains the development files (headers, static libraries)
+
+Package: libsqlite3-ext-csv
+Source: sqlite3
+Version: 3.46.1-7+deb13u2+v31
+Architecture: amd64
+Maintainer: Laszlo Boszormenyi (GCS) <gcs@debian.org>
+Installed-Size: 266
+Depends: libc6 (>= 2.14), libsqlite3-0 (= 3.46.1-7+deb13u2+v31)
+Suggests: sqlite3-doc
+Filename: dists/trixie/main/binary-amd64/libsqlite3-ext-csv_3.46.1-7+deb13u2+v31_amd64.deb
+Size: 250148
+MD5sum: 646ffbf75cf6a0223d5dc5e34e757fc7
+SHA1: f38f59baa9a459d8139dd177ccc9dff3ba39bea6
+SHA256: a91abaef5bc11d08a74500c784f7cf19de6e4e5222d1593ee3bbecaa919f98e4
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.sqlite.org/
+Description: SQLite 3 CSV extension
+ SQLite is a C library that implements an SQL database engine.
+ Programs that link with the SQLite library can have SQL database
+ access without running a separate RDBMS process.
+ .
+ This package contains the CSV extension as dynamically loadable
+ library.
+
+Package: libsqlite3-ext-icu
+Source: sqlite3
+Version: 3.46.1-7+deb13u2+v31
+Architecture: amd64
+Maintainer: Laszlo Boszormenyi (GCS) <gcs@debian.org>
+Installed-Size: 261
+Depends: libc6 (>= 2.4), libicu76 (>= 76.1-1~), libsqlite3-0 (= 3.46.1-7+deb13u2+v31)
+Suggests: sqlite3-doc
+Filename: dists/trixie/main/binary-amd64/libsqlite3-ext-icu_3.46.1-7+deb13u2+v31_amd64.deb
+Size: 248536
+MD5sum: 68a65eaae91165f95cce60ceb829731a
+SHA1: f287eab267411c72a217cf46b1e8e73ba310767a
+SHA256: bf7cc469b6d435753bc6dae8383864deadcd34d59a5335ceee569a4fe5fe5913
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://www.sqlite.org/
+Description: SQLite 3 ICU extension
+ SQLite is a C library that implements an SQL database engine.
+ Programs that link with the SQLite library can have SQL database
+ access without running a separate RDBMS process.
+ .
+ This package contains the ICU extension as dynamically loadable
+ library.
+
+Package: libsqlite3-tcl
+Source: sqlite3
+Version: 3.46.1-7+deb13u2+v31
+Architecture: amd64
+Maintainer: Laszlo Boszormenyi (GCS) <gcs@debian.org>
+Installed-Size: 310
+Depends: libc6 (>= 2.14), libsqlite3-0 (>= 3.38.0)
+Suggests: sqlite3-doc
+Filename: dists/trixie/main/binary-amd64/libsqlite3-tcl_3.46.1-7+deb13u2+v31_amd64.deb
+Size: 264840
+MD5sum: 0b81bb47d337d857e808bf4c26a312d4
+SHA1: 5ac6b888754cdf3ab0bf6d47889cfac37a32376e
+SHA256: c234178dcb5a895de218b0a9afc1fba3dc051a75d3ae25ff4f608f69c7b5931b
+Section: interpreters
+Priority: optional
+Homepage: https://www.sqlite.org/
+Description: SQLite 3 Tcl bindings
+ SQLite is a C library that implements an SQL database engine.
+ Programs that link with the SQLite library can have SQL database
+ access without running a separate RDBMS process.
+ .
+ This package contains the Tcl bindings.
+
+Package: libzstd-dev
+Source: libzstd
+Version: 1.5.7+dfsg-1+deb13u1+v31
+Architecture: amd64
+Maintainer: RPM packaging team <team+pkg-rpm@tracker.debian.org>
+Installed-Size: 1518
+Depends: libzstd1 (= 1.5.7+dfsg-1+deb13u1+v31)
+Filename: dists/trixie/main/binary-amd64/libzstd-dev_1.5.7+dfsg-1+deb13u1+v31_amd64.deb
+Size: 439552
+MD5sum: 3500e1ca103d077da593c609c82ad6b5
+SHA1: 0265722d7bbca2f9e1a52e196c8c9fbe6607cf5f
+SHA256: 242c6f81fcde0f023f9344e2aa3b454d3162f30f1bc62f8d1de69bd6ac3f1a4e
+Section: libdevel
+Priority: optional
+Multi-Arch: same
+Homepage: https://github.com/facebook/zstd
+Description: fast lossless compression algorithm -- development files
+ Zstd, short for Zstandard, is a fast lossless compression algorithm, targeting
+ real-time compression scenarios at zlib-level compression ratio.
+ .
+ This package contains the headers and static library.
+
+Package: libzstd1
+Source: libzstd
+Version: 1.5.7+dfsg-1+deb13u1+v31
+Architecture: amd64
+Maintainer: RPM packaging team <team+pkg-rpm@tracker.debian.org>
+Installed-Size: 1027
+Depends: libc6 (>= 2.34)
+Filename: dists/trixie/main/binary-amd64/libzstd1_1.5.7+dfsg-1+deb13u1+v31_amd64.deb
+Size: 366116
+MD5sum: bf27bc7acdee38063b1b80c266d557f5
+SHA1: 53b7e85d4b459f720b0a37caadf286f4a2ca0d8a
+SHA256: 18baf58172648fdb496bcfe7f103d00557f20d46510a078c4f5e4e2aade73142
+Section: libs
+Priority: optional
+Multi-Arch: same
+Homepage: https://github.com/facebook/zstd
+Description: fast lossless compression algorithm
+ Zstd, short for Zstandard, is a fast lossless compression algorithm, targeting
+ real-time compression scenarios at zlib-level compression ratio.
+ .
+ This package contains the shared library.
+
+Package: minizip
+Source: zlib
+Version: 1:1.3.dfsg+really1.3.1-1+deb13u1+v31
+Architecture: amd64
+Maintainer: Mark Brown <broonie@debian.org>
+Installed-Size: 83
+Depends: libc6 (>= 2.34), libminizip1t64, zlib1g (>= 1:1.2.11.dfsg)
+Conflicts: zlib-bin
+Replaces: zlib-bin
+Filename: dists/trixie/main/binary-amd64/minizip_1.3.dfsg+really1.3.1-1+deb13u1+v31_amd64.deb
+Size: 44176
+MD5sum: 3122c36d89779f039cbcaf699d54d488
+SHA1: 561ffb23324de275e5da27856e196d8efe5bb3a1
+SHA256: 03744a91ca0a142e6d66c16a4d46286448c5d2ce27d9f4a8a0fbb131d3db2946
+Section: utils
+Priority: optional
+Homepage: http://zlib.net/
+Description: compression library - minizip tools
+ minizip is a minimalistic library that supports compressing, extracting,
+ viewing, and manipulating zip files.
+ .
+ This package includes the minizip and miniunzip tools.
+
+Package: nginx
+Version: 1.26.3-3+deb13u12+v31
+Architecture: amd64
+Maintainer: Debian Nginx Maintainers <pkg-nginx-maintainers@alioth-lists.debian.net>
+Installed-Size: 1649
+Depends: libc6 (>= 2.34), libcrypt1 (>= 1:4.1.0), libpcre2-8-0 (>= 10.22), libssl3t64 (>= 3.0.0), zlib1g (>= 1:1.1.4), iproute2, nginx-common (= 1.26.3-3+deb13u12+v31)
+Breaks: nginx-core (<< 1.22.1-6~), nginx-extras (<< 1.22.1-6~), nginx-light (<< 1.22.1-6~)
+Replaces: nginx-core (<< 1.22.1-6~), nginx-extras (<< 1.22.1-6~), nginx-light (<< 1.22.1-6~)
+Provides: httpd, httpd-cgi, nginx-abi-1.26.3-1
+Filename: dists/trixie/main/binary-amd64/nginx_1.26.3-3+deb13u12+v31_amd64.deb
+Size: 650740
+MD5sum: d36ef54d2175507f6e5341b6679f8518
+SHA1: a7a2ca3cf9f3257df1436c8049cd931c398dfb05
+SHA256: d6842479672f52808e0bd553ae498e426a277e87fe66794cf0cd2a2c676118e0
+Section: httpd
+Priority: optional
+Homepage: https://nginx.org
+Description: small, powerful, scalable web/proxy server
+ Nginx ("engine X") is a high-performance web and reverse proxy server
+ created by Igor Sysoev. It can be used both as a standalone web server
+ and as a proxy to reduce the load on back-end HTTP or mail servers.
+
+Package: nginx-common
+Source: nginx
+Version: 1.26.3-3+deb13u12+v31
+Architecture: all
+Maintainer: Debian Nginx Maintainers <pkg-nginx-maintainers@alioth-lists.debian.net>
+Installed-Size: 306
+Depends: debconf (>= 0.5) | debconf-2.0
+Suggests: fcgiwrap, nginx-doc, ssl-cert
+Breaks: nginx (<< 1.22.1-8)
+Replaces: nginx (<< 1.22.1-8)
+Filename: dists/trixie/main/binary-amd64/nginx-common_1.26.3-3+deb13u12+v31_all.deb
+Size: 112376
+MD5sum: 76d80c3b8038c139683781f09d116621
+SHA1: 079a394966d5d54e59ddfb9ebd1cf234526eb162
+SHA256: d6230350b0bedb6366c54b3e696e29e985ec3e905061ce295dbd2c17f2438d34
+Section: httpd
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://nginx.org
+Description: small, powerful, scalable web/proxy server - common files
+ Nginx ("engine X") is a high-performance web and reverse proxy server
+ created by Igor Sysoev. It can be used both as a standalone web server
+ and as a proxy to reduce the load on back-end HTTP or mail servers.
+ .
+ This package contains base configuration files used by all versions of
+ nginx.
+
+Package: nginx-core
+Source: nginx
+Version: 1.26.3-3+deb13u12+v31
+Architecture: all
+Maintainer: Debian Nginx Maintainers <pkg-nginx-maintainers@alioth-lists.debian.net>
+Installed-Size: 92
+Depends: libnginx-mod-http-geoip (>= 1.26.3-3+deb13u12+v31), libnginx-mod-http-geoip (<< 1.26.3-3+deb13u12+v31.1~), libnginx-mod-http-image-filter (>= 1.26.3-3+deb13u12+v31), libnginx-mod-http-image-filter (<< 1.26.3-3+deb13u12+v31.1~), libnginx-mod-http-xslt-filter (>= 1.26.3-3+deb13u12+v31), libnginx-mod-http-xslt-filter (<< 1.26.3-3+deb13u12+v31.1~), libnginx-mod-mail (>= 1.26.3-3+deb13u12+v31), libnginx-mod-mail (<< 1.26.3-3+deb13u12+v31.1~), libnginx-mod-stream (>= 1.26.3-3+deb13u12+v31), libnginx-mod-stream (<< 1.26.3-3+deb13u12+v31.1~), libnginx-mod-stream-geoip (>= 1.26.3-3+deb13u12+v31), libnginx-mod-stream-geoip (<< 1.26.3-3+deb13u12+v31.1~), nginx (>= 1.26.3-3+deb13u12+v31), nginx (<< 1.26.3-3+deb13u12+v31.1~)
+Breaks: nginx-full (<< 1.18.0-1)
+Replaces: nginx-full (<< 1.18.0-1)
+Filename: dists/trixie/main/binary-amd64/nginx-core_1.26.3-3+deb13u12+v31_all.deb
+Size: 85596
+MD5sum: 52e9ac21552955a912bbc9bb734dc463
+SHA1: 69447628e57bb921f2d32316e0fee8e545994f12
+SHA256: 3040ed7215bf9641fc96c206a748ecae7bb785a336bdd2787fa92c7d7ab5b337
+Section: httpd
+Priority: optional
+Homepage: https://nginx.org
+Description: nginx web/proxy server (standard version)
+ Nginx ("engine X") is a high-performance web and reverse proxy server
+ created by Igor Sysoev. It can be used both as a standalone web server
+ and as a proxy to reduce the load on back-end HTTP or mail servers.
+ .
+ This metapackage provides a version of nginx identical to that of nginx-full,
+ but without any third-party modules, and only modules in the original
+ nginx code base.
+ .
+ STANDARD HTTP MODULES: Core, Access, Auth Basic, Auto Index, Browser, Empty
+ GIF, FastCGI, Geo, Limit Connections, Limit Requests, Map, Memcached, Proxy,
+ Referer, Rewrite, SCGI, Split Clients, UWSGI.
+ .
+ OPTIONAL HTTP MODULES: Addition, Auth Request, Charset, WebDAV, GeoIP, Gunzip,
+ Gzip, Gzip Precompression, Headers, HTTP/2, Image Filter, Index, Log, Real IP,
+ Slice, SSI, SSL, SSL Preread, Stub Status, Substitution, Thread  Pool,
+ Upstream, User ID, XSLT.
+ .
+ OPTIONAL MAIL MODULES: Mail Core, Auth HTTP, Proxy, SSL, IMAP, POP3, SMTP.
+ .
+ OPTIONAL STREAM MODULES: Stream Core, GeoIP
+
+Package: nginx-dev
+Source: nginx
+Version: 1.26.3-3+deb13u12+v31
+Architecture: all
+Maintainer: Debian Nginx Maintainers <pkg-nginx-maintainers@alioth-lists.debian.net>
+Installed-Size: 924
+Depends: debhelper-compat (= 13), libexpat-dev, libgd-dev, libgeoip-dev, libpcre2-dev, libperl-dev, libssl-dev, libxslt1-dev, po-debconf, zlib1g-dev, nginx-abi-1.26.3-1, nginx (<< 1.26.3-3+deb13u12+v31.1~), nginx (>= 1.26.3-3+deb13u12+v31)
+Provides: dh-sequence-nginx
+Filename: dists/trixie/main/binary-amd64/nginx-dev_1.26.3-3+deb13u12+v31_all.deb
+Size: 198412
+MD5sum: 44cde8f8bb5303622a1a767973953a73
+SHA1: 4d48f68241790980087b014fc4a93453f33d45e9
+SHA256: 19be88dc27247d9c0c02f87cfb418bdc5b763f5fb960f4f6998de7e41ace8b83
+Section: httpd
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://nginx.org
+Description: nginx web/proxy server - development headers
+ Nginx ("engine X") is a high-performance web and reverse proxy server
+ created by Igor Sysoev. It can be used both as a standalone web server
+ and as a proxy to reduce the load on back-end HTTP or mail servers.
+ .
+ This package provides development headers and necessary config scripts
+ for the nginx web/proxy server, useful to develop and link third party
+ additions to the Debian nginx web/proxy server packages.
+
+Package: nginx-doc
+Source: nginx
+Version: 1.26.3-3+deb13u12+v31
+Architecture: all
+Maintainer: Debian Nginx Maintainers <pkg-nginx-maintainers@alioth-lists.debian.net>
+Installed-Size: 126
+Filename: dists/trixie/main/binary-amd64/nginx-doc_1.26.3-3+deb13u12+v31_all.deb
+Size: 93696
+MD5sum: a7e4e3bfe12c4c37a66ca6ff5d0ad858
+SHA1: 977ff51ab5a59d8182fc594381a1e49e47516ead
+SHA256: 9d5ad1dea8cf892d09f314e01789554d40b2e779f5fa4a20d1e82d9a05ed0cb1
+Section: doc
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://nginx.org
+Description: small, powerful, scalable web/proxy server - documentation
+ Nginx ("engine X") is a high-performance web and reverse proxy server
+ created by Igor Sysoev. It can be used both as a standalone web server
+ and as a proxy to reduce the load on back-end HTTP or mail servers.
+ .
+ This package provides extra documentation to help unleash the power of Nginx.
+
+Package: nginx-extras
+Source: nginx
+Version: 1.26.3-3+deb13u12+v31
+Architecture: amd64
+Maintainer: Debian Nginx Maintainers <pkg-nginx-maintainers@alioth-lists.debian.net>
+Installed-Size: 92
+Depends: nginx (= 1.26.3-3+deb13u12+v31), libnginx-mod-http-geoip (= 1.26.3-3+deb13u12+v31), libnginx-mod-http-image-filter (= 1.26.3-3+deb13u12+v31), libnginx-mod-http-perl (= 1.26.3-3+deb13u12+v31), libnginx-mod-http-xslt-filter (= 1.26.3-3+deb13u12+v31), libnginx-mod-mail (= 1.26.3-3+deb13u12+v31), libnginx-mod-stream (= 1.26.3-3+deb13u12+v31), libnginx-mod-stream-geoip (= 1.26.3-3+deb13u12+v31), libnginx-mod-http-auth-pam, libnginx-mod-http-cache-purge, libnginx-mod-http-dav-ext, libnginx-mod-http-echo, libnginx-mod-http-fancyindex, libnginx-mod-http-geoip2, libnginx-mod-http-headers-more-filter, libnginx-mod-http-lua, libnginx-mod-http-subs-filter, libnginx-mod-http-uploadprogress, libnginx-mod-http-upstream-fair, libnginx-mod-nchan, libnginx-mod-stream-geoip2
+Filename: dists/trixie/main/binary-amd64/nginx-extras_1.26.3-3+deb13u12+v31_amd64.deb
+Size: 85744
+MD5sum: 33fd26e224f5f55a63e3c20305761f80
+SHA1: f7b4067c13601c3f182907614b168ccf11a8b8a2
+SHA256: a6a1a03d73041bba530f686b9c04d10a506e6d66aee01a2792e4d9ade284ba3b
+Section: httpd
+Priority: optional
+Homepage: https://nginx.org
+Description: nginx web/proxy server (extended version)
+ Nginx ("engine X") is a high-performance web and reverse proxy server
+ created by Igor Sysoev. It can be used both as a standalone web server
+ and as a proxy to reduce the load on back-end HTTP or mail servers.
+ .
+ This metapackage provides a version of nginx with the standard modules, plus
+ extra features and modules such as the Perl module, which allows the
+ addition of Perl in configuration files.
+ .
+ STANDARD HTTP MODULES: Core, Access, Auth Basic, Auto Index, Browser, Empty
+ GIF, FastCGI, Geo, Limit Connections, Limit Requests, Map, Memcached, Proxy,
+ Referer, Rewrite, SCGI, Split Clients, UWSGI.
+ .
+ OPTIONAL HTTP MODULES: Addition, Auth Request, Charset, WebDAV, FLV, GeoIP,
+ Gunzip, Gzip, Gzip Precompression, Headers, HTTP/2, Image Filter, Index, Log,
+ MP4, Embedded Perl, Random Index, Real IP, Slice, Secure Link, SSI, SSL,
+ SSL Preread, Stub Status, Substitution, Thread Pool, Upstream, User ID, XSLT.
+ .
+ OPTIONAL MAIL MODULES: Mail Core, Auth HTTP, Proxy, SSL, IMAP, POP3, SMTP.
+ .
+ OPTIONAL STREAM MODULES: Stream, GeoIP, GeoIP2
+ .
+ THIRD PARTY MODULES: Auth PAM, Cache Purge, DAV Ext, Echo, Fancy Index,
+ GeoIP2, Headers More, Embedded Lua, HTTP Substitutions, Nchan, Upload Progress,
+ Upstream Fair Queue.
+
+Package: nginx-full
+Source: nginx
+Version: 1.26.3-3+deb13u12+v31
+Architecture: all
+Maintainer: Debian Nginx Maintainers <pkg-nginx-maintainers@alioth-lists.debian.net>
+Installed-Size: 92
+Depends: libnginx-mod-http-auth-pam, libnginx-mod-http-dav-ext, libnginx-mod-http-echo, libnginx-mod-http-geoip2, libnginx-mod-http-subs-filter, libnginx-mod-http-upstream-fair, libnginx-mod-stream-geoip2, nginx (>= 1.26.3-3+deb13u12+v31), nginx (<< 1.26.3-3+deb13u12+v31.1~)
+Filename: dists/trixie/main/binary-amd64/nginx-full_1.26.3-3+deb13u12+v31_all.deb
+Size: 85612
+MD5sum: 94d4abf03e8d4e1155e375a6774a1869
+SHA1: 06e30aae4198b6a5029c8b27ee56814eb2489e45
+SHA256: d816b34ecf625b05316b23d9ace680390cc361f66b4008bd3df98f67ac89d803
+Section: httpd
+Priority: optional
+Homepage: https://nginx.org
+Description: nginx web/proxy server (standard version with 3rd parties)
+ Nginx ("engine X") is a high-performance web and reverse proxy server
+ created by Igor Sysoev. It can be used both as a standalone web server
+ and as a proxy to reduce the load on back-end HTTP or mail servers.
+ .
+ This metapackage provides a version of nginx with the complete set of
+ standard modules included (but omitting some of those included in
+ nginx-extras).
+ .
+ STANDARD HTTP MODULES: Core, Access, Auth Basic, Auto Index, Browser, Empty
+ GIF, FastCGI, Geo, Limit Connections, Limit Requests, Map, Memcached, Proxy,
+ Referer, Rewrite, SCGI, Split Clients, UWSGI.
+ .
+ OPTIONAL HTTP MODULES: Addition, Auth Request, Charset, WebDAV, GeoIP, Gunzip,
+ Gzip, Gzip Precompression, Headers, HTTP/2, Image Filter, Index, Log, Real IP,
+ Slice, SSI, SSL, Stream, SSL Preread, Stub Status, Substitution, Thread  Pool,
+ Upstream, User ID, XSLT.
+ .
+ OPTIONAL MAIL MODULES: Mail Core, Auth HTTP, Proxy, SSL, IMAP, POP3, SMTP.
+ .
+ OPTIONAL STREAM MODULES: Stream Core, GeoIP, GeoIP2
+ .
+ THIRD PARTY MODULES: Auth PAM, DAV Ext, Echo, GeoIP2, HTTP Substitutions
+ Upstream Fair Queue.
+
+Package: nginx-light
+Source: nginx
+Version: 1.26.3-3+deb13u12+v31
+Architecture: all
+Maintainer: Debian Nginx Maintainers <pkg-nginx-maintainers@alioth-lists.debian.net>
+Installed-Size: 92
+Depends: libnginx-mod-http-echo, nginx (>= 1.26.3-3+deb13u12+v31), nginx (<< 1.26.3-3+deb13u12+v31.1~)
+Filename: dists/trixie/main/binary-amd64/nginx-light_1.26.3-3+deb13u12+v31_all.deb
+Size: 85356
+MD5sum: e7bc3b560b664f923e21dcbe9cc58c36
+SHA1: 091ee800f96ab5c81885d1a1ef33ee676758b8ae
+SHA256: fc02615ef2af07c8061e7128799c5d9bf5e832d8fbc4f44794779573c309f5c9
+Section: httpd
+Priority: optional
+Homepage: https://nginx.org
+Description: nginx web/proxy server (basic version)
+ Nginx ("engine X") is a high-performance web and reverse proxy server
+ created by Igor Sysoev. It can be used both as a standalone web server
+ and as a proxy to reduce the load on back-end HTTP or mail servers.
+ .
+ This metapackage provides a very light version of nginx with only the
+ minimal set of features and modules.
+ .
+ STANDARD HTTP MODULES: Core, Access, Auth Basic, Auto Index, Empty GIF,
+ FastCGI, Map, Proxy, Rewrite, SCGI, uWSGI.
+ .
+ OPTIONAL HTTP MODULES: Auth Request, Charset, Gzip, Gzip Precompression,
+ Headers, HTTP/2, Index, Log, Real IP, Slice, SSI, SSL, Stub Status, Thread
+ Pool, WebDAV, Upstream.
+ .
+ THIRD PARTY MODULES: Echo.
+
+Package: openssh-client
+Source: openssh
+Version: 1:10.6p2-1~bpo13+1+v31
+Architecture: amd64
+Maintainer: Debian OpenSSH Maintainers <debian-ssh@lists.debian.org>
+Installed-Size: 4344
+Depends: init-system-helpers (>= 1.52), openssh-common (= 1:10.6p2-1~bpo13+1+v31), systemd | systemd-standalone-sysusers | systemd-sysusers, libc6 (>= 2.38), libedit2 (>= 2.11-20080614-0), libselinux1 (>= 3.1~), libssl3t64 (>= 3.0.0), zlib1g (>= 1:1.1.4)
+Recommends: xauth
+Suggests: keychain, libpam-ssh, monkeysphere, ssh-askpass
+Conflicts: openssh-server (<< 1:10.3p1-6~)
+Breaks: openssh-sk-helper
+Replaces: openssh-sk-helper, ssh
+Provides: ssh-client
+Filename: dists/trixie/main/binary-amd64/openssh-client_10.6p2-1~bpo13+1+v31_amd64.deb
+Size: 799504
+MD5sum: 80e5af801e51b5d5fa5b702e7f7786cb
+SHA1: 1d5320adfca8f30889c78da3d46ff4608a7e7a18
+SHA256: 32323dee39d0e63015e1a9bc0eda5c5ff2ad62779444e56728e2ce6c5dd10341
+Section: net
+Priority: standard
+Multi-Arch: foreign
+Homepage: https://www.openssh.com/
+Description: secure shell (SSH) client, for secure access to remote machines
+ This is the portable version of OpenSSH, a free implementation of
+ the Secure Shell protocol as specified by the IETF secsh working
+ group.
+ .
+ Ssh (Secure Shell) is a program for logging into a remote machine
+ and for executing commands on a remote machine.
+ It provides secure encrypted communications between two untrusted
+ hosts over an insecure network. X11 connections and arbitrary TCP/IP
+ ports can also be forwarded over the secure channel.
+ It can be used to provide applications with a secure communication
+ channel.
+ .
+ This package provides the ssh, scp and sftp clients, the ssh-agent
+ and ssh-add programs to make public key authentication more convenient,
+ and the ssh-keyscan, ssh-copy-id and ssh-argv0 utilities.
+ .
+ In some countries it may be illegal to use any encryption at all
+ without a special permit.
+
+Package: openssh-common
+Source: openssh
+Version: 1:10.6p2-1~bpo13+1+v31
+Architecture: amd64
+Maintainer: Debian OpenSSH Maintainers <debian-ssh@lists.debian.org>
+Installed-Size: 2014
+Depends: libc6 (>= 2.38), libfido2-1 (>= 1.8.0), libselinux1 (>= 3.1~), libssl3t64 (>= 3.0.0)
+Breaks: openssh-client (<< 1:10.3p1-6~)
+Replaces: openssh-client (<< 1:10.3p1-6~)
+Filename: dists/trixie/main/binary-amd64/openssh-common_10.6p2-1~bpo13+1+v31_amd64.deb
+Size: 570780
+MD5sum: ca9f3ccb94bde64b67b04dd80bcb8f93
+SHA1: 93322935b6f75695be4fa6681fce5cce6aa24842
+SHA256: c03483fa4c71ca59f939f44fc226f9e217f729c19a97ad16058b24f510abf6ec
+Section: net
+Priority: standard
+Multi-Arch: foreign
+Homepage: https://www.openssh.com/
+Description: common files for OpenSSH
+ This package provides common files shared among all OpenSSH packages,
+ including documentation and the ssh-keygen utility.
+
+Package: openssh-server
+Source: openssh
+Version: 1:10.6p2-1~bpo13+1+v31
+Architecture: amd64
+Maintainer: Debian OpenSSH Maintainers <debian-ssh@lists.debian.org>
+Installed-Size: 4096
+Pre-Depends: init-system-helpers (>= 1.54~)
+Depends: libpam-modules, libpam-runtime, openssh-common (= 1:10.6p2-1~bpo13+1+v31), openssh-sftp-server, procps, ucf, debconf (>= 0.5) | debconf-2.0, runit-helper (>= 2.14.0~), systemd | systemd-standalone-sysusers | systemd-sysusers, libaudit1 (>= 1:2.2.1), libc6 (>= 2.38), libcrypt1 (>= 1:4.1.0), libpam0g (>= 0.99.7.1), libselinux1 (>= 3.1~), libssl3t64 (>= 3.0.0), libwrap0 (>= 7.6-4~), libwtmpdb0 (>= 0.13.0), zlib1g (>= 1:1.1.4)
+Recommends: default-logind | logind | libpam-systemd, ncurses-term, passwd, xauth
+Suggests: molly-guard, monkeysphere, ssh-askpass, ufw
+Breaks: runit (<< 2.1.2-51~)
+Replaces: ssh
+Provides: ssh-server
+Filename: dists/trixie/main/binary-amd64/openssh-server_10.6p2-1~bpo13+1+v31_amd64.deb
+Size: 702920
+MD5sum: eefdbd430293df6fbd3074573496ed56
+SHA1: 0b25b57aabc9c28bc13c690ebd169d4a7251c145
+SHA256: bcab5969c21db63d114b6f620d25410c66adab52ef79290d8772469a973bffb3
+Section: net
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://www.openssh.com/
+Description: secure shell (SSH) server, for secure access from remote machines
+ This is the portable version of OpenSSH, a free implementation of
+ the Secure Shell protocol as specified by the IETF secsh working
+ group.
+ .
+ Ssh (Secure Shell) is a program for logging into a remote machine
+ and for executing commands on a remote machine.
+ It provides secure encrypted communications between two untrusted
+ hosts over an insecure network. X11 connections and arbitrary TCP/IP
+ ports can also be forwarded over the secure channel.
+ It can be used to provide applications with a secure communication
+ channel.
+ .
+ This package provides the sshd server.
+ .
+ In some countries it may be illegal to use any encryption at all
+ without a special permit.
+
+Package: openssh-sftp-server
+Source: openssh
+Version: 1:10.6p2-1~bpo13+1+v31
+Architecture: amd64
+Maintainer: Debian OpenSSH Maintainers <debian-ssh@lists.debian.org>
+Installed-Size: 197
+Depends: openssh-common (= 1:10.6p2-1~bpo13+1+v31), libc6 (>= 2.38)
+Recommends: openssh-server | ssh-server
+Enhances: openssh-server, ssh-server
+Breaks: openssh-server (<< 1:6.5p1-5)
+Replaces: openssh-server (<< 1:6.5p1-5)
+Filename: dists/trixie/main/binary-amd64/openssh-sftp-server_10.6p2-1~bpo13+1+v31_amd64.deb
+Size: 73976
+MD5sum: b911777633e996e9438535c500eef9b6
+SHA1: d748d6125e1725b1203d407153f305ab8d219e90
+SHA256: 68e83cec5f03589f184206329ce7e136f1b3461d5597fddb928d081a54e9f0c7
+Section: net
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://www.openssh.com/
+Description: secure shell (SSH) sftp server module, for SFTP access from remote machines
+ This is the portable version of OpenSSH, a free implementation of
+ the Secure Shell protocol as specified by the IETF secsh working
+ group.
+ .
+ Ssh (Secure Shell) is a program for logging into a remote machine
+ and for executing commands on a remote machine.
+ It provides secure encrypted communications between two untrusted
+ hosts over an insecure network. X11 connections and arbitrary TCP/IP
+ ports can also be forwarded over the secure channel.
+ It can be used to provide applications with a secure communication
+ channel.
+ .
+ This package provides the SFTP server module for the SSH server. It
+ is needed if you want to access your SSH server with SFTP. The SFTP
+ server module also works with other SSH daemons like dropbear.
+ .
+ OpenSSH's sftp and sftp-server implement revision 3 of the SSH filexfer
+ protocol described in:
+ .
+  http://www.openssh.com/txt/draft-ietf-secsh-filexfer-02.txt
+ .
+ Newer versions of the draft will not be supported, though some features
+ are individually implemented as extensions.
+
+Package: openssh-tests
+Source: openssh
+Version: 1:10.6p2-1~bpo13+1+v31
+Architecture: amd64
+Maintainer: Debian OpenSSH Maintainers <debian-ssh@lists.debian.org>
+Installed-Size: 9989
+Depends: openssh-common (= 1:10.6p2-1~bpo13+1+v31), openssl, putty-tools (>= 0.67-2), python3-twisted, libc6 (>= 2.38), libselinux1 (>= 3.1~), libssl3t64 (>= 3.0.0), zlib1g (>= 1:1.1.4)
+Filename: dists/trixie/main/binary-amd64/openssh-tests_10.6p2-1~bpo13+1+v31_amd64.deb
+Size: 1439772
+MD5sum: 259a82892b20a1809ad2bc493d5c0636
+SHA1: 28120a9398478dd7950156fc26f97643f1ada872
+SHA256: 829dabac0e44482f51de9f3a3efa56524c06c55050b8e16d2213e9b7316ab847
+Section: net
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://www.openssh.com/
+Description: OpenSSH regression tests
+ This package provides OpenSSH's regression test suite.  It is mainly
+ intended for use with the autopkgtest system, though can also be run
+ directly using /usr/lib/openssh/regress/run-tests.
+
+Package: pcre2-utils
+Source: pcre2
+Version: 10.46-1~deb13u3+v31
+Architecture: amd64
+Maintainer: Matthew Vernon <matthew@debian.org>
+Installed-Size: 379
+Depends: libc6 (>= 2.38), libpcre2-16-0 (>= 10.45~rc1), libpcre2-32-0 (>= 10.45~rc1), libpcre2-8-0 (>= 10.45~rc1), libpcre2-posix3 (>= 10.34)
+Filename: dists/trixie/main/binary-amd64/pcre2-utils_10.46-1~deb13u3+v31_amd64.deb
+Size: 201308
+MD5sum: e0a5ace0113327df828cbc5c85565104
+SHA1: 834a31a2d47f62ac1542632a80b70d7ded5001c0
+SHA256: 28d23f7b5c0a17a6f4ec6b37776b55ce1f5fb7ab09aa8f46542f6cfe2d11674c
+Section: utils
+Priority: optional
+Homepage: https://github.com/PCRE2Project/pcre2
+Description: New Perl Compatible Regular Expression Library - utilities
+ This is PCRE2, the new implementation of PCRE, a library of functions
+ to support regular expressions whose syntax and semantics are as
+ close as possible to those of the Perl 5 language. New projects
+ should use this library in preference to the older library,
+ confusingly called pcre3 in Debian.
+ .
+ This package contains the utilities pcre2grep (like grep with PCRE)
+ and pcre2test (a test program for the library, but also useful for
+ experimenting with regular expressions). Both programs are also
+ useful examples of programming with libpcre2.
+
+Package: python3-brotli
+Source: brotli
+Version: 1.1.0-2+deb13u1+v31
+Architecture: amd64
+Maintainer: Tomasz Buchert <tomasz@debian.org>
+Installed-Size: 951
+Depends: python3 (<< 3.14), python3 (>= 3.13~), python3:any, libc6 (>= 2.14)
+Filename: dists/trixie/main/binary-amd64/python3-brotli_1.1.0-2+deb13u1+v31_amd64.deb
+Size: 351964
+MD5sum: ada1227c06501e01132ca4a566fc0bb1
+SHA1: dd1211c8835b050ee229f8ec034fbbfa3535299e
+SHA256: 90a8850bbe68f404179cb03844dc06c662b283bb3a60a38f9b828ef9329287ee
+Section: python
+Priority: optional
+Homepage: https://github.com/google/brotli
+Description: lossless compression algorithm and format (Python 3 version)
+ Brotli is a generic-purpose lossless compression algorithm
+ that compresses data using a combination of a modern variant
+ of the LZ77 algorithm, Huffman coding and 2nd order context modeling,
+ with a compression ratio comparable to the best currently available
+ general-purpose compression methods. It is similar in speed with
+ deflate but offers more dense compression.
+ .
+ This package installs a Python 3 module.
+
+Package: sqlite3
+Version: 3.46.1-7+deb13u2+v31
+Architecture: amd64
+Maintainer: Laszlo Boszormenyi (GCS) <gcs@debian.org>
+Installed-Size: 595
+Depends: libc6 (>= 2.34), libreadline8t64 (>= 6.0), libsqlite3-0 (= 3.46.1-7+deb13u2+v31), zlib1g (>= 1:1.2.0)
+Suggests: sqlite3-doc
+Filename: dists/trixie/main/binary-amd64/sqlite3_3.46.1-7+deb13u2+v31_amd64.deb
+Size: 385964
+MD5sum: 026ccc8df5a221521e58918608678d0b
+SHA1: e61d98b620dfe4f06ce88b86e2d6ead22358d893
+SHA256: 94242cedcb98b100dc6bbea1eb6ab2c2f91d6d247770670831bfc2723ff4f64d
+Section: database
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://www.sqlite.org/
+Description: Command line interface for SQLite 3
+ SQLite is a C library that implements an SQL database engine.
+ Programs that link with the SQLite library can have SQL database
+ access without running a separate RDBMS process.
+
+Package: sqlite3-doc
+Source: sqlite3
+Version: 3.46.1-7+deb13u2+v31
+Architecture: all
+Maintainer: Laszlo Boszormenyi (GCS) <gcs@debian.org>
+Installed-Size: 27187
+Recommends: sqlite3
+Filename: dists/trixie/main/binary-amd64/sqlite3-doc_3.46.1-7+deb13u2+v31_all.deb
+Size: 7495684
+MD5sum: 352884cd4c6473bb4a20a8bd185b1750
+SHA1: 49dabd7454fe43f6cfa58794806d50f75c0bfb19
+SHA256: 92229d81e3ce1593e9fb81b59b035f501fcdc0e0f7bdb8499d28ca01a2dfff45
+Section: doc
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://www.sqlite.org/
+Description: SQLite 3 documentation
+ SQLite is a C library that implements an SQL database engine.
+ Programs that link with the SQLite library can have SQL database
+ access without running a separate RDBMS process.
+ .
+ This package contains the documentation that is also available on
+ the SQLite homepage.
+
+Package: sqlite3-tools
+Source: sqlite3
+Version: 3.46.1-7+deb13u2+v31
+Architecture: amd64
+Maintainer: Laszlo Boszormenyi (GCS) <gcs@debian.org>
+Installed-Size: 9452
+Depends: libc6 (>= 2.38), libtcl8.6 (>= 8.6.0)
+Suggests: sqlite3-doc
+Conflicts: emboss
+Breaks: sqlite3 (<< 3.46.1-3)
+Replaces: sqlite3 (<< 3.46.1-3)
+Filename: dists/trixie/main/binary-amd64/sqlite3-tools_3.46.1-7+deb13u2+v31_amd64.deb
+Size: 1509484
+MD5sum: 966e552ad910c9b7587dc84b773b6c94
+SHA1: 3afc39d8ff8df1d9dfd5afc7e918c9d54b1b41fc
+SHA256: e4f204bbbbe4fb82aabe30cfa6a44802a4555eb0405c79480baa4186206ee81c
+Section: database
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://www.sqlite.org/
+Description: Command line interface for SQLite 3 (tools)
+ This package contains various tools such as:
+  - showdb
+  - showjournal
+  - showstat4
+  - showwal
+  - sqldiff
+  - sqlite3_analyzer
+
+Package: ssh
+Source: openssh
+Version: 1:10.6p2-1~bpo13+1+v31
+Architecture: amd64
+Maintainer: Debian OpenSSH Maintainers <debian-ssh@lists.debian.org>
+Installed-Size: 10
+Depends: openssh-client (>= 1:10.6p2-1~bpo13+1+v31), openssh-server (>= 1:10.6p2-1~bpo13+1+v31), openssh-common (= 1:10.6p2-1~bpo13+1+v31)
+Filename: dists/trixie/main/binary-amd64/ssh_10.6p2-1~bpo13+1+v31_amd64.deb
+Size: 1204
+MD5sum: 51b77fa7806089a842384d91c826dcc2
+SHA1: 143dd42cf3d8c466241105916aed721f352d4456
+SHA256: 95576a926b803135f739c08d1ceb185328f314c5e5d0fc75c13b0f2a28fc0eee
+Section: net
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://www.openssh.com/
+Description: secure shell client and server (metapackage)
+ This metapackage is a convenient way to install both the OpenSSH client
+ and the OpenSSH server. It provides nothing in and of itself, so you
+ may remove it if nothing depends on it.
+
+Package: ssh-askpass-gnome
+Source: openssh
+Version: 1:10.6p2-1~bpo13+1+v31
+Architecture: amd64
+Maintainer: Debian OpenSSH Maintainers <debian-ssh@lists.debian.org>
+Installed-Size: 46
+Depends: openssh-client | ssh (>= 1:1.2pre7-4), openssh-common (= 1:10.6p2-1~bpo13+1+v31), libc6 (>= 2.34), libglib2.0-0t64 (>= 2.12.0), libgtk-3-0t64 (>= 3.19.12)
+Replaces: ssh (<< 1:3.5p1-3)
+Provides: ssh-askpass
+Filename: dists/trixie/main/binary-amd64/ssh-askpass-gnome_10.6p2-1~bpo13+1+v31_amd64.deb
+Size: 14480
+MD5sum: 9ea173c43a5eb05b2e75fcd01c531601
+SHA1: be1b867744eb56f9e271c1e04be4515bb86eef2f
+SHA256: 5a5e671d20a11acc3a451cc6407739e51e28431f21f73ea5c322e8baf9d29834
+Section: gnome
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://www.openssh.com/
+Description: interactive X program to prompt users for a passphrase for ssh-add
+ This has been split out of the main openssh-client package so that
+ openssh-client does not need to depend on GTK+.
+ .
+ You probably want the ssh-askpass package instead, but this is
+ provided to add to your choice and/or confusion.
+
+Package: zlib1g
+Source: zlib
+Version: 1:1.3.dfsg+really1.3.1-1+deb13u1+v31
+Architecture: amd64
+Maintainer: Mark Brown <broonie@debian.org>
+Installed-Size: 172
+Depends: libc6 (>= 2.14)
+Conflicts: zlib1 (<= 1:1.0.4-7)
+Breaks: libxml2 (<< 2.7.6.dfsg-2), texlive-binaries (<< 2023.20230311.66589-8)
+Provides: libz1
+Filename: dists/trixie/main/binary-amd64/zlib1g_1.3.dfsg+really1.3.1-1+deb13u1+v31_amd64.deb
+Size: 89808
+MD5sum: 460b2c2508bbf2f3176ab511326a6208
+SHA1: a96181a47bf593c534396a5ba510705646fbc8a6
+SHA256: 5704778293daf911df41592340057fdf496a642b2c2efda23ecb63c2785a5aef
+Section: libs
+Priority: required
+Multi-Arch: same
+Homepage: http://zlib.net/
+Description: compression library - runtime
+ zlib is a library implementing the deflate compression method found
+ in gzip and PKZIP.  This package includes the shared library.
+
+Package: zlib1g-dev
+Source: zlib
+Version: 1:1.3.dfsg+really1.3.1-1+deb13u1+v31
+Architecture: amd64
+Maintainer: Mark Brown <broonie@debian.org>
+Installed-Size: 1319
+Depends: zlib1g (= 1:1.3.dfsg+really1.3.1-1+deb13u1+v31), libc6-dev | libc-dev
+Conflicts: zlib1-dev
+Provides: libz-dev
+Filename: dists/trixie/main/binary-amd64/zlib1g-dev_1.3.dfsg+really1.3.1-1+deb13u1+v31_amd64.deb
+Size: 919960
+MD5sum: faed44a48e61aa158cdfcc3c993f8811
+SHA1: e05478eda279024d7c56f81340947e246ead6013
+SHA256: 64d150381c96978cfaa4ddaac5987372f347c1647c095899cb2beef61285e915
+Section: libdevel
+Priority: optional
+Multi-Arch: same
+Homepage: http://zlib.net/
+Description: compression library - development
+ zlib is a library implementing the deflate compression method found
+ in gzip and PKZIP.  This package includes the development support
+ files.
+
+Package: zstd
+Source: libzstd
+Version: 1.5.7+dfsg-1+deb13u1+v31
+Architecture: amd64
+Maintainer: RPM packaging team <team+pkg-rpm@tracker.debian.org>
+Installed-Size: 2328
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.0), liblz4-1 (>= 1.8.0), liblzma5 (>= 5.1.1alpha+20120614), libstdc++6 (>= 14), zlib1g (>= 1:1.1.4)
+Filename: dists/trixie/main/binary-amd64/zstd_1.5.7+dfsg-1+deb13u1+v31_amd64.deb
+Size: 541752
+MD5sum: b2a71b22fb1467cd2f25f2d2e6413fc2
+SHA1: e72ee1f75ca3bb1cb83b84fa22fe5af182272a69
+SHA256: 9b2a00a34fc24908625a5ffe6b2f02c44e35556e397d001322893f5266ebe592
+Section: utils
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/facebook/zstd
+Description: fast lossless compression algorithm -- CLI tool
+ Zstd, short for Zstandard, is a fast lossless compression algorithm, targeting
+ real-time compression scenarios at zlib-level compression ratio.
+ .
+ This package contains the CLI program implementing zstd.
+

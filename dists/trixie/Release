@@ -1,0 +1,23 @@
+Architectures: amd64
+Codename: trixie
+Components: main
+Date: Sat, 12 Dec 2026 13:38:07 +0000
+Label: Debian 13 x86-64-v3 Official Source Rebuild
+Origin: Debian13-V3-Rebuild
+Suite: trixie
+MD5Sum:
+ d0e4d73b41a43eb269ecb7fece62dc73              186 Release
+ 2493173bbf891e0546078dda59a97838            56099 main/binary-amd64/Packages
+ fd409efe0d136094d9cb6f2400aed781            13675 main/binary-amd64/Packages.gz
+SHA1:
+ be3619dbf72e988111f34975262f1641fbbdcf72              186 Release
+ f4be807dd0e145d1cff68945cffd2a1f8306b8da            56099 main/binary-amd64/Packages
+ 9f71349d6d7c7b1bd2fcf82b1d08e0cc8c1f9267            13675 main/binary-amd64/Packages.gz
+SHA256:
+ 72e2deffff592b3c3d152232820cc2ec7b4a31be10be34568c98172e80cd9a85              186 Release
+ 307ef6173a9b3ec0ab37036c068d6eb081f052e409685e0bef38c23531b6d385            56099 main/binary-amd64/Packages
+ fe7493ffbcfefe6e73c6fdac76c083c028353a9c4bf93778238c434bdbbd1afb            13675 main/binary-amd64/Packages.gz
+SHA512:
+ a4194579c82c5b132f6bc26ef9b5c402ee607d44401bca51b43dcf1e4560207df3019f5db8bf3da0e5be09c1a47904fd42926ccd81bd4d9561823823fadef712              186 Release
+ 5d5bb12dc38418273cc7ef85d0fdb6c7747bfc45c28d4fcabade45c5187c392b616d7db1955cb563519f49d10391c90018bce699b4df46d3fc939d60042e03c1            56099 main/binary-amd64/Packages
+ 4356633e33c97a3e859d9e778fdec89dc6677958ace142e9707a55777db551b422cb391375cd00ea9bb1ee8552747486b571818e862cbd12a4adf9d24f59ce82            13675 main/binary-amd64/Packages.gz
