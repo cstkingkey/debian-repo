@@ -270,9 +270,9 @@ jobs:
                 jq --version
                 echo "✅ jq & libjq1 验证通过！"
                 ;;
-              curl)
-                DEBIAN_FRONTEND=noninteractive apt-get install -y -t trixie-backports curl
-                dpkg-query -W -f='${Package} ${Version}\n' curl | grep "+v3"
+             curl)
+                DEBIAN_FRONTEND=noninteractive apt-get install -y -t trixie-backports /tmp/local-apt/curl_*.deb /tmp/local-apt/libcurl4t64_*.deb
+                dpkg-query -W -f='${Package} ${Version}\n' curl libcurl4t64 | grep "+v3"
                 [ "$(objdump -d /usr/lib/x86_64-linux-gnu/libcurl.so.4 | grep -c '%ymm' || true)" -gt 0 ]
                 curl --version
                 echo "✅ curl 验证通过！"
