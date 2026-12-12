@@ -249,10 +249,10 @@ jobs:
                 ;;
               jq)
                 DEBIAN_FRONTEND=noninteractive apt-get install -y jq
-                dpkg-query -W -f='${Package} ${Version}\n' jq | grep "+v3"
-                [ "$(objdump -d /usr/bin/jq | grep -c '%ymm' || true)" -gt 0 ]
+                dpkg-query -W -f='${Package} ${Version}\n' jq libjq1 | grep "+v3"
+                [ "$(objdump -d /usr/lib/x86_64-linux-gnu/libjq.so.1 | grep -c '%ymm' || true)" -gt 0 ]
                 jq --version
-                echo "✅ jq 验证通过！"
+                echo "✅ jq & libjq1 验证通过！"
                 ;;
               curl)
                 DEBIAN_FRONTEND=noninteractive apt-get install -y curl
