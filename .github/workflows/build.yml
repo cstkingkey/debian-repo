@@ -438,11 +438,11 @@ jobs:
           apt-get update
           apt-get install -y --no-install-recommends dpkg-dev apt-utils gnupg2 git ca-certificates
 
-      - name: 下载已通过测试的 .deb 包
+      - name: 下载本次构建的全部 .deb 包
         uses: actions/download-artifact@v4
         with:
-          name: debian13-v3-official-debs
           path: /tmp/new-debs
+          merge-multiple: true
 
       - name: 更新 gh-pages 分支 APT 仓库并 GPG 签名
         env:
