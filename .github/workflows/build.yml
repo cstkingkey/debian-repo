@@ -246,7 +246,8 @@ jobs:
           chmod 0755 /tmp/pkgroot/DEBIAN/postinst /tmp/pkgroot/DEBIAN/postrm
 
           mkdir -p "${GITHUB_WORKSPACE}/dist"
-          dpkg-deb --build --root-owner-group /tmp/pkgroot "${GITHUB_WORKSPACE}/dist/zlib1g_${PKG_VER}_amd64.deb"
+          FILE_VER=$(echo "${PKG_VER}" | sed 's/^[0-9]*://')
+          dpkg-deb --build --root-owner-group /tmp/pkgroot "${GITHUB_WORKSPACE}/dist/zlib1g_${FILE_VER}_amd64.deb"
 
           # 校验生成的 libz.so.1 具备标准 zlib 接口、zlib-ng 特征标识与 AVX2 (%ymm) 指令
           # 彻底避免 pipefail 下 grep -q 提前关闭管道引发的 SIGPIPE (141) 报错
