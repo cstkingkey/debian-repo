@@ -249,8 +249,9 @@ jobs:
           dpkg-deb --build --root-owner-group /tmp/pkgroot "${GITHUB_WORKSPACE}/dist/zlib1g_${PKG_VER}_amd64.deb"
 
           # 校验生成的 libz.so.1 具备标准 zlib 接口、zlib-ng 特征标识与 AVX2 (%ymm) 指令
-          nm -D /tmp/pkgroot/usr/lib/x86_64-linux-gnu/libz.so.1 | grep -q "zlibVersion"
-          strings /tmp/pkgroot/usr/lib/x86_64-linux-gnu/libz.so.1 | grep -qi "zlib-ng"
+          # 彻底避免 pipefail 下 grep -q 提前关闭管道引发的 SIGPIPE (141) 报错
+          nm -D /tmp/pkgroot/usr/lib/x86_64-linux-gnu/libz.so.1 | awk '/zlibVersion/ {found=1} END {exit !found}'
+          strings /tmp/pkgroot/usr/lib/x86_64-linux-gnu/libz.so.1 | awk 'tolower($0) ~ /zlib-ng/ {found=1} END {exit !found}'
           [ "$(objdump -d /tmp/pkgroot/usr/lib/x86_64-linux-gnu/libz.so.1 | grep -c '%ymm' || true)" -gt 0 ]
 
           echo "✅ zlib-ng 兼容库构建与符号/AVX2校验通过！"
@@ -317,8 +318,8 @@ jobs:
             apt-get check
 
             # 适配 zlib-ng 2.3+ 兼容模式：验证标准符号、特征标识及 AVX2 指令
-            nm -D /usr/lib/x86_64-linux-gnu/libz.so.1 | grep -q "zlibVersion"
-            strings /usr/lib/x86_64-linux-gnu/libz.so.1 | grep -qi "zlib-ng"
+            nm -D /usr/lib/x86_64-linux-gnu/libz.so.1 | awk '/zlibVersion/ {found=1} END {exit !found}'
+            strings /usr/lib/x86_64-linux-gnu/libz.so.1 | awk 'tolower($0) ~ /zlib-ng/ {found=1} END {exit !found}'
             YMM_CNT=$(objdump -d /usr/lib/x86_64-linux-gnu/libz.so.1 | grep -c '%ymm' || true)
             echo "libz.so.1 (zlib-ng) 包含 AVX2 (%ymm) 指令数: $YMM_CNT"
             [ "$YMM_CNT" -gt 0 ]
