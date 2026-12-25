@@ -267,14 +267,135 @@ jobs:
         with:
           name: debian13-v3-zlibng
           path: dist/*.deb
-          
+
+  build-stable-kernel:
+    runs-on: ubuntu-latest
+    container:
+      image: debian:trixie-slim
+    outputs:
+      built: ${{ steps.build.outputs.built }}
+    steps:
+      - name: 检出仓库（用于读取可选的 kernel/custom.config）
+        uses: actions/checkout@v4
+
+      - name: 安装内核编译工具链 (Clang/LLVM + Debian 构建依赖)
+        run: |
+          set -euo pipefail
+          sed -i 's/^Suites: trixie$/Suites: trixie trixie-updates/' /etc/apt/sources.list.d/debian.sources
+          cat << EOF > /etc/apt/sources.list.d/trixie-backports.sources
+          Types: deb
+          URIs: http://${DEB_HOST}/debian
+          Suites: trixie-backports
+          Components: main
+          Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+          EOF
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            build-essential bc bison flex libssl-dev libelf-dev dwarves \
+            clang lld llvm kmod cpio rsync python3 curl jq xz-utils ca-certificates \
+            linux-source linux-config-6.12
+
+      - name: 检测上游最新 Stable 内核版本并对比 APT 仓库
+        id: check_kernel
+        env:
+          REPO: ${{ github.repository }}
+          FORCE: ${{ inputs.force_build }}
+        run: |
+          set -euo pipefail
+          # 从 kernel.org 官方 JSON API 获取最新 stable 版本号与源码链接
+          RELEASE_JSON=$(curl -fsSL https://www.kernel.org/releases.json)
+          STABLE_VER=$(echo "$RELEASE_JSON" | jq -r '[.releases[] | select(.moniker=="stable")][0].version')
+          TARBALL_URL=$(echo "$RELEASE_JSON" | jq -r '[.releases[] | select(.moniker=="stable")][0].source')
+
+          echo "上游最新 Stable 内核: $STABLE_VER"
+          echo "源码下载地址: $TARBALL_URL"
+
+          OWNER=$(echo "$REPO" | cut -d'/' -f1)
+          NAME=$(echo "$REPO" | cut -d'/' -f2)
+          PKG_URL="https://${OWNER}.github.io/${NAME}/dists/trixie/main/binary-amd64/Packages"
+          PKG_NAME="linux-image-${STABLE_VER}-v3-clang-lto"
+
+          if [ "$FORCE" != "true" ] && curl -fsSL "$PKG_URL" 2>/dev/null | grep -qF "Package: ${PKG_NAME}"; then
+            echo "内核 ${PKG_NAME} 已存在于 APT 仓库中，跳过编译。"
+            echo "should_build=false" >> $GITHUB_OUTPUT
+          else
+            echo "需要编译新内核: ${PKG_NAME}"
+            echo "should_build=true" >> $GITHUB_OUTPUT
+            echo "stable_ver=${STABLE_VER}" >> $GITHUB_OUTPUT
+            echo "tarball_url=${TARBALL_URL}" >> $GITHUB_OUTPUT
+          fi
+
+      - name: 下载源码、应用 Debian 13 + x86-64-v3 + ThinLTO 配置并编译打包
+        id: build
+        if: steps.check_kernel.outputs.should_build == 'true'
+        env:
+          STABLE_VER: ${{ steps.check_kernel.outputs.stable_ver }}
+          TARBALL_URL: ${{ steps.check_kernel.outputs.tarball_url }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/kbuild && cd /tmp/kbuild
+          curl -fsSL "$TARBALL_URL" -o linux.tar.xz
+          tar -xf linux.tar.xz
+          cd "linux-${STABLE_VER}"
+
+          # 1. 提取 Debian 13 官方内核默认配置作为通用硬件兼容底板
+          xzcat /usr/src/linux-config-6.12/config.amd64_none_amd64.xz > .config
+
+          # 2. 禁用 Debian 签名密钥与冗余 DWARF 调试包，开启精简 BTF 保留 eBPF/sched_ext 能力
+          scripts/config --disable SYSTEM_TRUSTED_KEYS
+          scripts/config --disable SYSTEM_REVOCATION_KEYS
+          scripts/config --disable DEBUG_INFO_NONE
+          scripts/config --enable DEBUG_INFO_REDUCED
+          scripts/config --enable DEBUG_INFO_BTF
+          scripts/config --enable DEBUG_INFO_BTF_MODULES
+          scripts/config --enable SCHED_CLASS_EXT
+          scripts/config --disable RUST
+
+          # 3. 开启 x86-64-v3 微架构优化与 Clang ThinLTO + KCFI
+          scripts/config --disable GENERIC_CPU
+          scripts/config --disable X86_NATIVE_CPU
+          scripts/config --set-val X86_64_VERSION 3
+          scripts/config --disable LTO_NONE
+          scripts/config --enable LTO_CLANG_THIN
+          scripts/config --enable CFI_CLANG
+
+          # 4. 开启 BBR + FQ 网络拥塞控制
+          scripts/config --enable TCP_CONG_ADVANCED
+          scripts/config --enable TCP_CONG_BBR
+          scripts/config --set-str DEFAULT_TCP_CONG bbr
+          scripts/config --enable NET_SCH_FQ
+          scripts/config --set-str DEFAULT_NET_SCH fq
+
+          # 5. 如果仓库中存在自定义片段 kernel/custom.config，则合并覆盖
+          if [ -f "${GITHUB_WORKSPACE}/kernel/custom.config" ]; then
+            echo "检测到自定义配置 kernel/custom.config，正在合并..."
+            scripts/kconfig/merge_config.sh -m .config "${GITHUB_WORKSPACE}/kernel/custom.config"
+          fi
+
+          # 6. 同步依赖并编译打包为 .deb（自动跳过 -dbg 调试符号包以节省空间与时间）
+          scripts/config --set-str LOCALVERSION ""
+          make LLVM=1 olddefconfig
+          make -j$(nproc) LLVM=1 CROSS_COMPILE=x86_64-linux-gnu- bindeb-pkg LOCALVERSION=-v3-clang-lto
+
+          mkdir -p "${GITHUB_WORKSPACE}/dist"
+          find /tmp/kbuild -maxdepth 1 -type f -name "linux-*.deb" ! -name "*-dbg_*" -exec cp -v {} "${GITHUB_WORKSPACE}/dist/" \;
+          echo "built=true" >> $GITHUB_OUTPUT
+
+      - name: 上传编译好的内核 .deb 产物
+        if: steps.build.outputs.built == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: debian13-v3-stable-kernel
+          path: dist/*.deb
+
   test-debs-v3:
-    needs: [check-versions, rebuild-source-v3, build-zlib-ng-compat]
+    needs: [check-versions, rebuild-source-v3, build-zlib-ng-compat, build-stable-kernel]
     if: |
       always() &&
       needs.rebuild-source-v3.result != 'failure' &&
       needs.build-zlib-ng-compat.result != 'failure' &&
-      (needs.rebuild-source-v3.result == 'success' || needs.build-zlib-ng-compat.outputs.built == 'true')
+      needs.build-stable-kernel.result != 'failure' &&
+      (needs.rebuild-source-v3.result == 'success' || needs.build-zlib-ng-compat.outputs.built == 'true' || needs.build-stable-kernel.outputs.built == 'true')
     runs-on: ubuntu-latest
     container:
       image: debian:trixie-slim
@@ -424,14 +545,23 @@ jobs:
             esac
           done
 
+          echo "=== 4. 校验自编译 Stable 内核 .deb 包结构与版本号 ==="
+          if ls /tmp/local-apt/linux-image-*-v3-clang-lto_*.deb >/dev/null 2>&1; then
+            for kdeb in /tmp/local-apt/linux-*-v3-clang-lto_*.deb; do
+              dpkg-deb -I "$kdeb" | grep -E "Package:|Version:|Architecture:"
+            done
+            echo "✅ Stable 内核 .deb 产物校验通过！"
+          fi
+
   publish-apt-repo:
-    needs: [check-versions, rebuild-source-v3, test-debs-v3, build-zlib-ng-compat]
+    needs: [check-versions, rebuild-source-v3, test-debs-v3, build-zlib-ng-compat, build-stable-kernel]
     if: |
       always() &&
       needs.rebuild-source-v3.result != 'failure' &&
       needs.test-debs-v3.result != 'failure' &&
       needs.build-zlib-ng-compat.result != 'failure' &&
-      (needs.test-debs-v3.result == 'success' || needs.build-zlib-ng-compat.outputs.built == 'true')
+      needs.build-stable-kernel.result != 'failure' &&
+      (needs.test-debs-v3.result == 'success' || needs.build-zlib-ng-compat.outputs.built == 'true' || needs.build-stable-kernel.outputs.built == 'true')
     runs-on: ubuntu-latest
     container:
       image: debian:trixie-slim
