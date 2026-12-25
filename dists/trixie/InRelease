@@ -1,0 +1,42 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Architectures: amd64
+Codename: trixie
+Components: main
+Date: Fri, 25 Dec 2026 15:16:29 +0000
+Label: Debian 13 x86-64-v3 Official Source Rebuild
+Origin: Debian13-V3-Rebuild
+Suite: trixie
+MD5Sum:
+ d12d6ca69c559318c3b595056238f128              186 Release
+ 7c7715fc52b5274112ef1862aacd33df            79848 main/binary-amd64/Packages
+ def7b37e793979c499550fdb3687cca9            19597 main/binary-amd64/Packages.gz
+SHA1:
+ 50310ff27feb80a2be5c15a98ea2efd2188157a7              186 Release
+ 195d1ae470f04f65cdb01ae8bd439c5ac3592e1b            79848 main/binary-amd64/Packages
+ cc33b8d13c3fe211a1350864e3483e1af1b1c345            19597 main/binary-amd64/Packages.gz
+SHA256:
+ 341799efabf59a9e4ff2c03148d25b44fa54e8cae0220b21e42789c8723db7b0              186 Release
+ 0ea3ef1e78d2e6bd6ab98e382054d6b8a6d7fbe0b4bf1412f004f8c35108d2ce            79848 main/binary-amd64/Packages
+ 32b8ac3d253bb2758d4088be76063b2d387420506d9f64dc121d4f4877d5da71            19597 main/binary-amd64/Packages.gz
+SHA512:
+ 7a43c67627ba34cc2c70c2da8f73300e7880921d4d18c50494f127c32a6ad013bace6de31ffdbdf2b52943654c77a8c90d0882d8b23fc73488deb718430bd35a              186 Release
+ fdecdc56085c35fff0c540b8a7524fccce845c204fb06429b0bb27c02c9860de66064b08c098957f91e1b35282e67d1d6038ebbb2f460177111afd6251243b04            79848 main/binary-amd64/Packages
+ e43a4a5753e36269c7f2f2f2327b6033638b7496654839246e1cdd157669557188e8d2edd88d7a1ec9eaf00fd10874e7b1f58eb555599bd2cafac1a59abfad37            19597 main/binary-amd64/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEE/ch3UhG4axtZwLSD80cSX825GXYFAmsuiM0ACgkQ80cSX825
+GXZt3A/7BVoAsES9EJI1NKNy7Ul6tIoCAnbcLSflP9eaZ5epFZ2M22oX7ADZpvPX
+TOvUY0/uOI4+FyWkWyF+XZgZYR0I/u8Ywo+FT+EgeMrbVt0+os7woXeg+Cvcb3YN
+WxPWMxu4HHOOFJbG8XGlaguMWSG/0aGYdMe31lrcRVyFtzxsmtp0V7iGpH95UDDH
++jLNVUJXhglbQqcBI2HhFUBRmycFAXhTbHVABZrM6i1LSwLEmOzkv5L8EkOjZIXq
+eV/t6g4zxrQ0oETHE9IvuDh2OLgEwDdlR4knxAJ/RvMxJEHdcO7/cimdMRzVlB+x
+4LOk2t16b2wEx2MOJBHMA5MTVPRa/os57Sen+tkU8YAXeI2ZCooaO0zJJYfgoWW0
+XHvon005LYCe7pNcXjYOJ1ZFO6uSfMtb7EjcED8B9hq5TBAa9hd9ypJBpfdDA9+k
+g47g0ZivPnjJFpIfbknFNaNcowZ1IXQb7A9GP/Lqq11yK7BEWfEH/VGo6Mnpl5Ou
+EFDLrjvLVoxo08hsrZYtdL7hX1hRiNCkQ7SIxE4nqIhEUtHICQd12yfkdGU3MNsx
+1l1+k2oI858ErAEgpbDdoy5GEy2VI6uTVGhph49ji113ltTf0Yp/lo0zkDKD9Ps6
+Qc5prXyw4JVh65jWXtDVHqPYd8PprMNcjh0OJeH7TMJ7MEcX8Yg=
+=Lcu+
+-----END PGP SIGNATURE-----
