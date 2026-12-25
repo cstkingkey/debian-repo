@@ -381,10 +381,14 @@ jobs:
           scripts/config --enable NET_SCH_FQ
           scripts/config --set-str DEFAULT_NET_SCH fq
 
+          scripts/config --enable MODULE_COMPRESS_ZSTD
+          scripts/config --enable MODULE_DECOMPRESS
+
+
           # 6. 同步依赖并编译打包为 .deb（自动跳过 -dbg 调试符号包以节省空间与时间）
           scripts/config --set-str LOCALVERSION ""
           make LLVM=1 olddefconfig
-          make -j$(nproc) LLVM=1 CROSS_COMPILE=x86_64-linux-gnu- bindeb-pkg LOCALVERSION=-v3-clang-lto
+          make -j$(nproc) LLVM=1 INSTALL_MOD_STRIP=1 CROSS_COMPILE=x86_64-linux-gnu- bindeb-pkg LOCALVERSION=-v3-clang-lto
 
           mkdir -p "${GITHUB_WORKSPACE}/dist"
           find /tmp/kbuild -maxdepth 1 -type f -name "linux-*.deb" ! -name "*-dbg_*" -exec cp -v {} "${GITHUB_WORKSPACE}/dist/" \;
