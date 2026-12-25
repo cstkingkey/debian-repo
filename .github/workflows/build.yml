@@ -563,11 +563,12 @@ jobs:
             KVER=$(basename "$VMLINUZ" | sed 's/^vmlinuz-//')
             echo "检测到内核版本: $KVER"
 
-            # 将内核模块软链接到系统标准路径，以便 mkinitramfs 正常打包
+            # 适配 usr-merge 路径，将内核模块软链接到标准位置以便 mkinitramfs 正常打包
+            mkdir -p /lib/modules
             ln -sfn "/tmp/ktest-root/lib/modules/${KVER}" "/lib/modules/${KVER}"
             mkinitramfs -o /tmp/ktest-initrd.img "$KVER"
 
-            # 往 initramfs 注入自动验证脚本：内核成功挂载 initramfs 后打印信息并自动关机（poweroff -f）
+            # 往 initramfs 注入自动验证脚本并注册到 ORDER 队列最前方
             mkdir -p /tmp/initrd-patch/scripts/init-top
             printf '%s\n' \
               '#!/bin/sh' \
@@ -581,11 +582,11 @@ jobs:
               'poweroff -f' \
               > /tmp/initrd-patch/scripts/init-top/ci-verify
             chmod +x /tmp/initrd-patch/scripts/init-top/ci-verify
+            echo "/scripts/init-top/ci-verify" > /tmp/initrd-patch/scripts/init-top/ORDER
 
             (cd /tmp/initrd-patch && find . | cpio -o -H newc --quiet | zstd -q >> /tmp/ktest-initrd.img)
 
             echo ">>> 启动 QEMU (模拟 x86-64-v3 / Haswell CPU) 引导验证新内核..."
-            # GitHub Actions 容器通常无嵌套虚拟化 /dev/kvm，自动回退纯 TCG 软模拟并开启 Haswell (支持 AVX2/BMI2/FMA 即 x86-64-v3)
             ACCEL_OPT="-cpu Haswell"
             if [ -w /dev/kvm ]; then
               ACCEL_OPT="-enable-kvm -cpu Haswell"
@@ -597,7 +598,7 @@ jobs:
               -kernel "$VMLINUZ" \
               -initrd /tmp/ktest-initrd.img \
               -append "console=ttyS0 panic=-1 quiet" \
-              -nographic | tee /tmp/qemu-boot.log
+              -nographic 2>&1 | tee /tmp/qemu-boot.log || true
 
             # 断言验证：日志中必须出现 QEMU_BOOT_SUCCESS 标识且无 Kernel panic
             grep -qF "QEMU_BOOT_SUCCESS:" /tmp/qemu-boot.log
@@ -606,7 +607,6 @@ jobs:
             rm -rf /tmp/ktest-root /tmp/initrd-patch /tmp/ktest-initrd.img "/lib/modules/${KVER}"
             echo "✅ Stable 内核 QEMU 引导启动、x86-64-v3 指令集执行与无 Panic 验证全部通过！"
           fi
-
 
   publish-apt-repo:
     needs: [check-versions, rebuild-source-v3, test-debs-v3, build-zlib-ng-compat, build-stable-kernel]
