@@ -14,7 +14,8 @@ on:
 
 permissions:
   contents: write
-
+  actions: write
+  
 env:
   PACKAGES: "libzstd brotli pcre2 sqlite3 nginx openssh passt crun jq curl nftables"
   DEB_HOST: "deb.debian.org"
