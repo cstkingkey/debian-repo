@@ -84,7 +84,13 @@ jobs:
           else
             echo "has_updates=false" >> $GITHUB_OUTPUT
           fi
-
+          
+      - name: Delete workflow runs
+        uses: Mattraks/delete-workflow-runs@main
+        with:
+          retain_days: 1
+          keep_minimum_runs: 3
+        
   rebuild-source-v3:
     needs: check-versions
     if: needs.check-versions.outputs.has_updates == 'true'
