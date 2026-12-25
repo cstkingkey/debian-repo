@@ -569,19 +569,19 @@ jobs:
 
             # 往 initramfs 注入自动验证脚本：内核成功挂载 initramfs 后打印信息并自动关机（poweroff -f）
             mkdir -p /tmp/initrd-patch/scripts/init-top
-            cat << 'EOF' > /tmp/initrd-patch/scripts/init-top/ci-verify
-            #!/bin/sh
-            PREREQ=""
-            prereqs() { echo "$PREREQ"; }
-            case "$1" in prereqs) prereqs; exit 0;; esac
-
-            echo "========================================"
-            echo "QEMU_BOOT_SUCCESS: $(uname -a)"
-            echo "CPU_FLAGS: $(grep -m1 'flags' /proc/cpuinfo)"
-            echo "========================================"
-            poweroff -f
-            EOF
+            printf '%s\n' \
+              '#!/bin/sh' \
+              'PREREQ=""' \
+              'prereqs() { echo "$PREREQ"; }' \
+              'case "$1" in prereqs) prereqs; exit 0;; esac' \
+              'echo "========================================"' \
+              'echo "QEMU_BOOT_SUCCESS: $(uname -a)"' \
+              'echo "CPU_FLAGS: $(grep -m1 flags /proc/cpuinfo)"' \
+              'echo "========================================"' \
+              'poweroff -f' \
+              > /tmp/initrd-patch/scripts/init-top/ci-verify
             chmod +x /tmp/initrd-patch/scripts/init-top/ci-verify
+
             (cd /tmp/initrd-patch && find . | cpio -o -H newc --quiet | zstd -q >> /tmp/ktest-initrd.img)
 
             echo ">>> 启动 QEMU (模拟 x86-64-v3 / Haswell CPU) 引导验证新内核..."
