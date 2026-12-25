@@ -668,9 +668,15 @@ jobs:
           mkdir -p "$POOL_DIR"
           cp -f /tmp/new-debs/*.deb "$POOL_DIR/"
 
-          for base in $(ls "$POOL_DIR"/*.deb | xargs -n1 basename | cut -d'_' -f1 | sort -u); do
+          # 1. 常规软件包（按包名分组，每个包保留最新 2 个版本）
+          for base in $(ls "$POOL_DIR"/*.deb | xargs -n1 basename | cut -d'_' -f1 | grep -vE "^linux-(image|headers)-" | sort -u); do
             ls -t "$POOL_DIR/${base}_"*.deb 2>/dev/null | tail -n +3 | xargs -r rm -f
           done
+
+          # 2. 内核包（跨版本号全局匹配，仅保留最新的 2 个内核镜像与头文件包）
+          ls -t "$POOL_DIR"/linux-image-*.deb 2>/dev/null | tail -n +3 | xargs -r rm -f
+          ls -t "$POOL_DIR"/linux-headers-*.deb 2>/dev/null | tail -n +3 | xargs -r rm -f
+
 
           dpkg-scanpackages --multiversion "$POOL_DIR" /dev/null > "${POOL_DIR}/Packages"
           gzip -k -f "${POOL_DIR}/Packages"
@@ -688,8 +694,12 @@ jobs:
           gpg --batch --yes --clearsign -o dists/trixie/InRelease dists/trixie/Release
           gpg --batch --yes -abs -o dists/trixie/Release.gpg dists/trixie/Release
 
+          # 使用孤儿分支重建单提交历史，在保留所有增量更新包的同时彻底清除被淘汰旧包的 .git 历史冗余
+          git checkout --orphan gh-pages-clean
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.${SERVER_HOST}"
           git add -A
           git commit -m "chore(apt): update Debian 13 x86-64-v3 rebuilds"
+          git branch -M gh-pages-clean gh-pages
           git push -f "$REMOTE_URL" gh-pages
+
