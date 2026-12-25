@@ -419,9 +419,11 @@ jobs:
           Components: main
           Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
           EOF
-
+  
           apt-get update
-          apt-get install -y --no-install-recommends dpkg-dev binutils
+          apt-get install -y --no-install-recommends \
+            dpkg-dev binutils qemu-system-x86 initramfs-tools busybox-static kmod cpio zstd
+
 
           echo "=== 1. 构建本地临时 APT 源索引并锁定最高优先级 ==="
           cd /tmp/local-apt
@@ -545,13 +547,64 @@ jobs:
             esac
           done
 
-          echo "=== 4. 校验自编译 Stable 内核 .deb 包结构与版本号 ==="
+          echo "=== 4. 校验自编译 Stable 内核 .deb 结构并执行 QEMU 自动化引导测试 ==="
           if ls /tmp/local-apt/linux-image-*-v3-clang-lto_*.deb >/dev/null 2>&1; then
             for kdeb in /tmp/local-apt/linux-*-v3-clang-lto_*.deb; do
               dpkg-deb -I "$kdeb" | grep -E "Package:|Version:|Architecture:"
             done
-            echo "✅ Stable 内核 .deb 产物校验通过！"
+
+            echo ">>> 正在解包内核镜像并生成测试用 initramfs..."
+            mkdir -p /tmp/ktest-root
+            dpkg-deb -x /tmp/local-apt/linux-image-*-v3-clang-lto_*.deb /tmp/ktest-root
+
+            VMLINUZ=$(ls /tmp/ktest-root/boot/vmlinuz-* | head -n 1)
+            KVER=$(basename "$VMLINUZ" | sed 's/^vmlinuz-//')
+            echo "检测到内核版本: $KVER"
+
+            # 将内核模块软链接到系统标准路径，以便 mkinitramfs 正常打包
+            ln -sfn "/tmp/ktest-root/lib/modules/${KVER}" "/lib/modules/${KVER}"
+            mkinitramfs -o /tmp/ktest-initrd.img "$KVER"
+
+            # 往 initramfs 注入自动验证脚本：内核成功挂载 initramfs 后打印信息并自动关机（poweroff -f）
+            mkdir -p /tmp/initrd-patch/scripts/init-top
+            cat << 'EOF' > /tmp/initrd-patch/scripts/init-top/ci-verify
+            #!/bin/sh
+            PREREQ=""
+            prereqs() { echo "$PREREQ"; }
+            case "$1" in prereqs) prereqs; exit 0;; esac
+
+            echo "========================================"
+            echo "QEMU_BOOT_SUCCESS: $(uname -a)"
+            echo "CPU_FLAGS: $(grep -m1 'flags' /proc/cpuinfo)"
+            echo "========================================"
+            poweroff -f
+            EOF
+            chmod +x /tmp/initrd-patch/scripts/init-top/ci-verify
+            (cd /tmp/initrd-patch && find . | cpio -o -H newc --quiet | zstd -q >> /tmp/ktest-initrd.img)
+
+            echo ">>> 启动 QEMU (模拟 x86-64-v3 / Haswell CPU) 引导验证新内核..."
+            # GitHub Actions 容器通常无嵌套虚拟化 /dev/kvm，自动回退纯 TCG 软模拟并开启 Haswell (支持 AVX2/BMI2/FMA 即 x86-64-v3)
+            ACCEL_OPT="-cpu Haswell"
+            if [ -w /dev/kvm ]; then
+              ACCEL_OPT="-enable-kvm -cpu Haswell"
+            fi
+
+            timeout 90s qemu-system-x86_64 \
+              $ACCEL_OPT \
+              -m 1G \
+              -kernel "$VMLINUZ" \
+              -initrd /tmp/ktest-initrd.img \
+              -append "console=ttyS0 panic=-1 quiet" \
+              -nographic | tee /tmp/qemu-boot.log
+
+            # 断言验证：日志中必须出现 QEMU_BOOT_SUCCESS 标识且无 Kernel panic
+            grep -qF "QEMU_BOOT_SUCCESS:" /tmp/qemu-boot.log
+            ! grep -qiE "Kernel panic|Oops:|BUG:" /tmp/qemu-boot.log
+
+            rm -rf /tmp/ktest-root /tmp/initrd-patch /tmp/ktest-initrd.img "/lib/modules/${KVER}"
+            echo "✅ Stable 内核 QEMU 引导启动、x86-64-v3 指令集执行与无 Panic 验证全部通过！"
           fi
+
 
   publish-apt-repo:
     needs: [check-versions, rebuild-source-v3, test-debs-v3, build-zlib-ng-compat, build-stable-kernel]
