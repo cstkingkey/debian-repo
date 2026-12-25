@@ -291,9 +291,10 @@ jobs:
           EOF
           apt-get update
           DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-            build-essential bc bison flex libssl-dev libelf-dev dwarves \
+            build-essential bc bison flex libssl-dev libelf-dev libdw-dev debhelper dwarves \
             clang lld llvm kmod cpio rsync python3 curl jq xz-utils ca-certificates \
             linux-source linux-config-6.12
+
 
       - name: 检测上游最新 Stable 内核版本并对比 APT 仓库
         id: check_kernel
