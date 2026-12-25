@@ -342,7 +342,13 @@ jobs:
           # 1. 提取 Debian 13 官方内核默认配置作为通用硬件兼容底板
           xzcat /usr/src/linux-config-6.12/config.amd64_none_amd64.xz > .config
 
-          # 2. 禁用 Debian 签名密钥与冗余 DWARF 调试包，开启精简 BTF 保留 eBPF/sched_ext 能力
+          # 2. 如果仓库中存在自定义片段 kernel/custom.config，则合并覆盖
+          if [ -f "${GITHUB_WORKSPACE}/kernel/custom.config" ]; then
+            echo "检测到自定义配置 kernel/custom.config，正在合并..."
+            LLVM=1 scripts/kconfig/merge_config.sh -m .config "${GITHUB_WORKSPACE}/kernel/custom.config"
+          fi
+          
+          # 3. 禁用 Debian 签名密钥与冗余 DWARF 调试包，开启精简 BTF 保留 eBPF/sched_ext 能力
           scripts/config --disable SYSTEM_TRUSTED_KEYS
           scripts/config --disable SYSTEM_REVOCATION_KEYS
           scripts/config --disable DEBUG_INFO_NONE
@@ -352,7 +358,7 @@ jobs:
           scripts/config --enable SCHED_CLASS_EXT
           scripts/config --disable RUST
 
-          # 3. 开启 x86-64-v3 微架构优化与 Clang ThinLTO + KCFI
+          # 4. 开启 x86-64-v3 微架构优化与 Clang ThinLTO + KCFI
           scripts/config --disable GENERIC_CPU
           scripts/config --disable X86_NATIVE_CPU
           scripts/config --set-val X86_64_VERSION 3
@@ -360,18 +366,12 @@ jobs:
           scripts/config --enable LTO_CLANG_THIN
           scripts/config --enable CFI_CLANG
 
-          # 4. 开启 BBR + FQ 网络拥塞控制
+          # 5. 开启 BBR + FQ 网络拥塞控制
           scripts/config --enable TCP_CONG_ADVANCED
           scripts/config --enable TCP_CONG_BBR
           scripts/config --set-str DEFAULT_TCP_CONG bbr
           scripts/config --enable NET_SCH_FQ
           scripts/config --set-str DEFAULT_NET_SCH fq
-
-          # 5. 如果仓库中存在自定义片段 kernel/custom.config，则合并覆盖
-          if [ -f "${GITHUB_WORKSPACE}/kernel/custom.config" ]; then
-            echo "检测到自定义配置 kernel/custom.config，正在合并..."
-            scripts/kconfig/merge_config.sh -m .config "${GITHUB_WORKSPACE}/kernel/custom.config"
-          fi
 
           # 6. 同步依赖并编译打包为 .deb（自动跳过 -dbg 调试符号包以节省空间与时间）
           scripts/config --set-str LOCALVERSION ""
