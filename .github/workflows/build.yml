@@ -393,10 +393,67 @@ jobs:
           scripts/config --enable MODULE_COMPRESS_ALL
           scripts/config --enable MODULE_DECOMPRESS
 
+          scripts/config --enable BLK_DEV_NVME
+          scripts/config --module MEGARAID_SAS
+          scripts/config --module R8169
+          scripts/config --module MLX5_CORE
+          scripts/config --enable MLX5_CORE_EN
+          scripts/config --module MLX5_INFINIBAND
+          scripts/config --module DRM_RADEON
+          scripts/config --enable NET_VENDOR_INTEL
+          scripts/config --disable E100
+          scripts/config --disable FM10K
+          scripts/config --disable IDPF
+          
+          # 5. 砍掉巨型无关显卡、无线、多媒体与冷门外设大户
+          scripts/config --disable DRM_AMDGPU
+          scripts/config --disable DRM_NOUVEAU
+          scripts/config --disable DRM_I915
+          scripts/config --disable DRM_XE
+          scripts/config --disable DRM_ACCEL
+          scripts/config --disable MEDIA_SUPPORT
+          scripts/config --disable WLAN
+          scripts/config --disable BT
+          scripts/config --disable NFC
+          scripts/config --disable HAMRADIO
+          scripts/config --disable ISDN
+          scripts/config --disable STAGING
+          scripts/config --disable HID_SENSOR_HUB
+          scripts/config --disable IIO
+          scripts/config --disable COMEDI
+          scripts/config --disable USB4
+          
+          # 6. 砍掉冷门企业网卡、光纤卡与分布式/嵌入式文件系统
+          scripts/config --disable MLXSW_CORE
+          scripts/config --disable NET_VENDOR_BROADCOM
+          scripts/config --disable NET_VENDOR_QLOGIC
+          scripts/config --disable NET_VENDOR_NETRONOME
+          scripts/config --disable NET_VENDOR_CHELSIO
+          scripts/config --disable NET_VENDOR_SOLARFLARE
+          scripts/config --disable INFINIBAND_OPA_VNIC
+          scripts/config --disable INFINIBAND_HFI1
+          scripts/config --disable INFINIBAND_QIB
+          scripts/config --disable SCSI_QLA_FC
+          scripts/config --disable SCSI_QLA_ISCSI
+          scripts/config --disable SCSI_LPFC
+          scripts/config --disable SCSI_BFA_FC
+          scripts/config --disable SCSI_FNIC
+          scripts/config --disable SCSI_MPT3SAS
+          scripts/config --disable GFS2_FS
+          scripts/config --disable OCFS2_FS
+          scripts/config --disable CEPH_FS
+          scripts/config --disable F2FS_FS
+          scripts/config --disable UBIFS_FS
+          scripts/config --disable AFS_FS
+          scripts/config --disable DM_VDO
+          
+          # 7. 剔除 4.8MB 内置头文件并关闭单模块分散压缩（最大化外层 xz 全局字典压缩率）
+          scripts/config --disable IKHEADERS
+
           # 6. 同步依赖并编译打包为 .deb（自动跳过 -dbg 调试符号包以节省空间与时间）
           scripts/config --set-str LOCALVERSION ""
           make LLVM=1 olddefconfig
-          make -j$(nproc) LLVM=1 INSTALL_MOD_STRIP=1 KDEB_COMPRESS=xz CROSS_COMPILE=x86_64-linux-gnu- bindeb-pkg LOCALVERSION=-v3-clang-lto
+          make -j$(nproc) LLVM=1 INSTALL_MOD_STRIP=1 CROSS_COMPILE=x86_64-linux-gnu- bindeb-pkg LOCALVERSION=-v3-clang-lto
 
           mkdir -p "${GITHUB_WORKSPACE}/dist"
           find /tmp/kbuild -maxdepth 1 -type f -name "linux-*.deb" ! -name "*-dbg_*" -exec cp -v {} "${GITHUB_WORKSPACE}/dist/" \;
