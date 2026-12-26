@@ -322,8 +322,10 @@ jobs:
           PKG_URL="https://${OWNER}.github.io/${NAME}/dists/trixie/main/binary-amd64/Packages"
           echo "$PKG_URL"
           PKG_NAME="linux-image-${STABLE_VER}-v3-clang-lto"
-          MATCH=$(curl -fsSL "${PKG_URL}" 2>/dev/null | grep -F "Package: ${PKG_NAME}")
-          echo "$MATCH"
+          EXISTING_PKGS=$(curl -fsSL "$PKG_URL" 2>/dev/null || true)
+          echo ${EXISTING_PKGS}
+          MATCH=$(echo ${EXISTING_PKGS} | grep -F "Package: ${PKG_NAME}")
+          echo "match: $MATCH"
 
           if [ "$FORCE" != "true" ] && curl -fsSL "${PKG_URL}" 2>/dev/null | grep -qF "Package: ${PKG_NAME}"; then
             echo "内核 ${PKG_NAME} 已存在于 APT 仓库中，跳过编译。"
