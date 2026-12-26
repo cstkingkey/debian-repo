@@ -307,34 +307,34 @@ jobs:
         env:
           REPO: ${{ github.repository }}
           FORCE: ${{ inputs.force_build }}
+        shell: bash
         run: |
           set -euo pipefail
-          # 从 kernel.org 官方 JSON API 获取最新 stable 版本号与源码链接
-          RELEASE_JSON=$(curl -fsSL https://www.kernel.org/releases.json)
-          STABLE_VER=$(echo "$RELEASE_JSON" | jq -r '[.releases[] | select(.moniker=="stable")][0].version')
-          TARBALL_URL=$(echo "$RELEASE_JSON" | jq -r '[.releases[] | select(.moniker=="stable")][0].source')
-
-          echo "上游最新 Stable 内核: $STABLE_VER"
-          echo "源码下载地址: $TARBALL_URL"
-
+          RELEASE_JSON=$(curl -fsSL https://kernel.org)
+          STABLE_VER=$(echo "$RELEASE_JSON" | jq -r '.latest_stable.version')
+          TARBALL_URL=$(echo "$RELEASE_JSON" | jq -r --arg ver "$STABLE_VER" '.releases[] | select(.version==$ver) | .source')
+      
           OWNER=$(echo "$REPO" | cut -d'/' -f1)
           NAME=$(echo "$REPO" | cut -d'/' -f2)
           PKG_URL="https://${OWNER}.github.io/${NAME}/dists/trixie/main/binary-amd64/Packages"
-          echo "$PKG_URL"
           PKG_NAME="linux-image-${STABLE_VER}-v3-clang-lto"
-          EXISTING_PKGS=$(curl -fsSL "$PKG_URL" 2>/dev/null || true)
-          echo ${EXISTING_PKGS}
-          MATCH=$(echo ${EXISTING_PKGS} | grep -F "Package: ${PKG_NAME}")
-          echo "match: $MATCH"
-
-          if [ "$FORCE" != "true" ] && curl -fsSL "${PKG_URL}" 2>/dev/null | grep -qF "Package: ${PKG_NAME}"; then
+      
+          echo "DEBUG -> FORCE=[${FORCE:-}]"
+          echo "DEBUG -> PKG_URL=[${PKG_URL}]"
+          echo "DEBUG -> PKG_NAME=[${PKG_NAME}]"
+      
+          # 抓取索引并检查状态码
+          HTTP_CODE=$(curl -sSL -o /tmp/Packages -w "%{http_code}" "${PKG_URL}" || true)
+          echo "DEBUG -> HTTP_CODE=[${HTTP_CODE}]"
+      
+          if [ "${FORCE:-}" != "true" ] && [ "$HTTP_CODE" = "200" ] && grep -qF "Package: ${PKG_NAME}" /tmp/Packages; then
             echo "内核 ${PKG_NAME} 已存在于 APT 仓库中，跳过编译。"
-            echo "should_build=false" >> $GITHUB_OUTPUT
+            echo "should_build=false" >> "$GITHUB_OUTPUT"
           else
             echo "需要编译新内核: ${PKG_NAME}"
-            echo "should_build=true" >> $GITHUB_OUTPUT
-            echo "stable_ver=${STABLE_VER}" >> $GITHUB_OUTPUT
-            echo "tarball_url=${TARBALL_URL}" >> $GITHUB_OUTPUT
+            echo "should_build=true" >> "$GITHUB_OUTPUT"
+            echo "stable_ver=${STABLE_VER}" >> "$GITHUB_OUTPUT"
+            echo "tarball_url=${TARBALL_URL}" >> "$GITHUB_OUTPUT"
           fi
           
       - name: 下载源码、应用 Debian 13 + x86-64-v3 + ThinLTO 配置并编译打包
