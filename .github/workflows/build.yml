@@ -285,6 +285,23 @@ jobs:
       - name: 检出仓库（用于读取可选的 kernel/custom.config）
         uses: actions/checkout@v4
 
+      - name: 安装内核编译工具链 (Clang/LLVM + Debian 构建依赖)
+        run: |
+          set -euo pipefail
+          sed -i 's/^Suites: trixie$/Suites: trixie trixie-updates/' /etc/apt/sources.list.d/debian.sources
+          cat << EOF > /etc/apt/sources.list.d/trixie-backports.sources
+          Types: deb
+          URIs: http://${DEB_HOST}/debian
+          Suites: trixie-backports
+          Components: main
+          Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+          EOF
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            build-essential bc bison flex libssl-dev libelf-dev libdw-dev debhelper dwarves \
+            clang lld llvm kmod cpio rsync python3 curl jq xz-utils zstd ca-certificates \
+            linux-source linux-config-6.12
+          
       - name: 检测上游最新 Stable 内核版本并对比 APT 仓库
         id: check_kernel
         env:
@@ -315,23 +332,6 @@ jobs:
             echo "stable_ver=${STABLE_VER}" >> $GITHUB_OUTPUT
             echo "tarball_url=${TARBALL_URL}" >> $GITHUB_OUTPUT
           fi
-
-      - name: 安装内核编译工具链 (Clang/LLVM + Debian 构建依赖)
-        run: |
-          set -euo pipefail
-          sed -i 's/^Suites: trixie$/Suites: trixie trixie-updates/' /etc/apt/sources.list.d/debian.sources
-          cat << EOF > /etc/apt/sources.list.d/trixie-backports.sources
-          Types: deb
-          URIs: http://${DEB_HOST}/debian
-          Suites: trixie-backports
-          Components: main
-          Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
-          EOF
-          apt-get update
-          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-            build-essential bc bison flex libssl-dev libelf-dev libdw-dev debhelper dwarves \
-            clang lld llvm kmod cpio rsync python3 curl jq xz-utils zstd ca-certificates \
-            linux-source linux-config-6.12
           
       - name: 下载源码、应用 Debian 13 + x86-64-v3 + ThinLTO 配置并编译打包
         id: build
