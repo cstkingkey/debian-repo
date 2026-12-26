@@ -310,9 +310,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          RELEASE_JSON=$(curl -fsSL https://kernel.org)
-          STABLE_VER=$(echo "$RELEASE_JSON" | jq -r '.latest_stable.version')
-          TARBALL_URL=$(echo "$RELEASE_JSON" | jq -r --arg ver "$STABLE_VER" '.releases[] | select(.version==$ver) | .source')
+          # 从 kernel.org 官方 JSON API 获取最新 stable 版本号与源码链接
+          RELEASE_JSON=$(curl -fsSL https://www.kernel.org/releases.json)
+          STABLE_VER=$(echo "$RELEASE_JSON" | jq -r '[.releases[] | select(.moniker=="stable")][0].version')
+          TARBALL_URL=$(echo "$RELEASE_JSON" | jq -r '[.releases[] | select(.moniker=="stable")][0].source')
+
+          echo "上游最新 Stable 内核: $STABLE_VER"
+          echo "源码下载地址: $TARBALL_URL"
       
           OWNER=$(echo "$REPO" | cut -d'/' -f1)
           NAME=$(echo "$REPO" | cut -d'/' -f2)
