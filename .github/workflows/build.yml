@@ -285,25 +285,6 @@ jobs:
       - name: 检出仓库（用于读取可选的 kernel/custom.config）
         uses: actions/checkout@v4
 
-      - name: 安装内核编译工具链 (Clang/LLVM + Debian 构建依赖)
-        run: |
-          set -euo pipefail
-          sed -i 's/^Suites: trixie$/Suites: trixie trixie-updates/' /etc/apt/sources.list.d/debian.sources
-          cat << EOF > /etc/apt/sources.list.d/trixie-backports.sources
-          Types: deb
-          URIs: http://${DEB_HOST}/debian
-          Suites: trixie-backports
-          Components: main
-          Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
-          EOF
-          apt-get update
-          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-            build-essential bc bison flex libssl-dev libelf-dev libdw-dev debhelper dwarves \
-            clang lld llvm kmod cpio rsync python3 curl jq xz-utils zstd ca-certificates \
-            linux-source linux-config-6.12
-
-
-
       - name: 检测上游最新 Stable 内核版本并对比 APT 仓库
         id: check_kernel
         env:
@@ -322,9 +303,10 @@ jobs:
           OWNER=$(echo "$REPO" | cut -d'/' -f1)
           NAME=$(echo "$REPO" | cut -d'/' -f2)
           PKG_URL="https://${OWNER}.github.io/${NAME}/dists/trixie/main/binary-amd64/Packages"
+          echo "$PKG_URL"
           PKG_NAME="linux-image-${STABLE_VER}-v3-clang-lto"
 
-          if [ "$FORCE" != "true" ] && curl -fsSL "$PKG_URL" 2>/dev/null | grep -qF "Package: ${PKG_NAME}"; then
+          if [ "$FORCE" != "true" ] && curl -fsSL "${PKG_URL}" 2>/dev/null | grep -qF "Package: ${PKG_NAME}"; then
             echo "内核 ${PKG_NAME} 已存在于 APT 仓库中，跳过编译。"
             echo "should_build=false" >> $GITHUB_OUTPUT
           else
@@ -334,6 +316,23 @@ jobs:
             echo "tarball_url=${TARBALL_URL}" >> $GITHUB_OUTPUT
           fi
 
+      - name: 安装内核编译工具链 (Clang/LLVM + Debian 构建依赖)
+        run: |
+          set -euo pipefail
+          sed -i 's/^Suites: trixie$/Suites: trixie trixie-updates/' /etc/apt/sources.list.d/debian.sources
+          cat << EOF > /etc/apt/sources.list.d/trixie-backports.sources
+          Types: deb
+          URIs: http://${DEB_HOST}/debian
+          Suites: trixie-backports
+          Components: main
+          Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+          EOF
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            build-essential bc bison flex libssl-dev libelf-dev libdw-dev debhelper dwarves \
+            clang lld llvm kmod cpio rsync python3 curl jq xz-utils zstd ca-certificates \
+            linux-source linux-config-6.12
+          
       - name: 下载源码、应用 Debian 13 + x86-64-v3 + ThinLTO 配置并编译打包
         id: build
         if: steps.check_kernel.outputs.should_build == 'true'
