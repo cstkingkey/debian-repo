@@ -446,6 +446,18 @@ jobs:
           scripts/config --disable UBIFS_FS
           scripts/config --disable AFS_FS
           scripts/config --disable DM_VDO
+
+          scripts/config -e VIRTIO \
+                 -e VIRTIO_PCI \
+                 -e VIRTIO_BLK \
+                 -e SCSI_VIRTIO \
+                 -e ATA \
+                 -e ATA_PIIX \
+                 -e SATA_AHCI \
+                 -e BLK_DEV_NVME \
+                 -e BLK_DEV_SD \
+                 -m VIRTIO_NET \
+                 -m E1000
           
           # 7. 剔除 4.8MB 内置头文件并关闭单模块分散压缩（最大化外层 xz 全局字典压缩率）
           scripts/config --disable IKHEADERS
