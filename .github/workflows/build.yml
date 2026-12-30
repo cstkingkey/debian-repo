@@ -415,6 +415,7 @@ jobs:
           scripts/config --disable DRM_I915
           scripts/config --disable DRM_XE
           scripts/config --disable DRM_ACCEL
+          scripts/config --disable DRM_VMWGFX
           scripts/config --disable MEDIA_SUPPORT
           scripts/config --disable WLAN
           scripts/config --disable BT
@@ -426,14 +427,23 @@ jobs:
           scripts/config --disable IIO
           scripts/config --disable COMEDI
           scripts/config --disable USB4
+          scripts/config --disable SND_SOC
+          scripts/config --disable SCSI_UFSHCD
+          scripts/config --disable CXL_BUS
           
-          # 6. 砍掉冷门企业网卡、光纤卡与分布式/嵌入式文件系统
+          # 6. 砍掉冷门企业网卡、光纤卡与废弃文件系统
           scripts/config --disable MLXSW_CORE
+          scripts/config --disable MLX4_CORE
+          scripts/config --disable MLX4_EN
           scripts/config --disable NET_VENDOR_BROADCOM
           scripts/config --disable NET_VENDOR_QLOGIC
           scripts/config --disable NET_VENDOR_NETRONOME
           scripts/config --disable NET_VENDOR_CHELSIO
           scripts/config --disable NET_VENDOR_SOLARFLARE
+          scripts/config --disable NET_VENDOR_STMICRO
+          scripts/config --disable NET_VENDOR_AMD
+          scripts/config --disable NET_VENDOR_AQUANTIA
+          scripts/config --disable NET_DSA
           scripts/config --disable INFINIBAND_OPA_VNIC
           scripts/config --disable INFINIBAND_HFI1
           scripts/config --disable INFINIBAND_QIB
@@ -443,6 +453,21 @@ jobs:
           scripts/config --disable SCSI_BFA_FC
           scripts/config --disable SCSI_FNIC
           scripts/config --disable SCSI_MPT3SAS
+          scripts/config --disable SCSI_ELX_EFCT
+          scripts/config --disable SCSI_QLA4XXX
+          scripts/config --disable SCSI_MPI3MR
+          scripts/config --disable SCSI_PM8001
+          scripts/config --disable TARGET_CORE
+          scripts/config --disable BLK_DEV_DRBD
+          scripts/config --disable BCACHE
+          scripts/config --disable CRYPTO_DEV_QAT
+          scripts/config --disable KVM_AMD
+          scripts/config --disable TIPC
+          scripts/config --disable BATMAN_ADV
+          scripts/config --disable SMC
+          scripts/config --disable NTFS_FS
+          scripts/config --disable JFS_FS
+          scripts/config --disable NILFS2_FS
           scripts/config --disable GFS2_FS
           scripts/config --disable OCFS2_FS
           scripts/config --disable CEPH_FS
