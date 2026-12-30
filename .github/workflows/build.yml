@@ -312,8 +312,12 @@ jobs:
           set -euo pipefail
           # 从 kernel.org 官方 JSON API 获取最新 stable 版本号与源码链接
           RELEASE_JSON=$(curl -fsSL https://www.kernel.org/releases.json)
-          STABLE_VER=$(echo "$RELEASE_JSON" | jq -r '[.releases[] | select(.moniker=="stable")][0].version')
-          TARBALL_URL=$(echo "$RELEASE_JSON" | jq -r '[.releases[] | select(.moniker=="stable")][0].source')
+          
+          # 直接获取 latest_stable 的版本号 (当前会拿到 7.4)
+          STABLE_VER=$(echo "$RELEASE_JSON" | jq -r '.latest_stable.version')
+          
+          # 根据该版本号反查对应的 source 下载链接
+          TARBALL_URL=$(echo "$RELEASE_JSON" | jq -r --arg ver "$STABLE_VER" '.releases[] | select(.version==$ver) | .source')
 
           echo "上游最新 Stable 内核: $STABLE_VER"
           echo "源码下载地址: $TARBALL_URL"
