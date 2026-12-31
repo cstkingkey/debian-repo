@@ -296,7 +296,6 @@ jobs:
           # 1. 通过 GitHub API 获取 openssh-portable 最新稳定 Tag（例如 V_10_0_P2 -> 10.0p2）
           GH_API="api.github.com"
           TAG=$(curl -fsSL "https://${GH_API}/repos/openssh/openssh-portable/tags?per_page=20" \
-
             | jq -r '.[].name' | grep -E '^V_[0-9]+_[0-9]+_P[0-9]+$' | sort -V | tail -n 1)
           VER=$(echo "$TAG" | sed -E 's/^V_([0-9]+)_([0-9]+)_P([0-9]+)$/\1.\2p\3/')
           echo "检测到上游最新 OpenSSH 版本: $VER (Tag: $TAG)"
@@ -305,7 +304,7 @@ jobs:
           PAGES_HOST="cstkingkey.github.io"
           REPO_PATH="debian-repo/dists/trixie/main/binary-amd64/Packages"
           if [ "${{ github.event.inputs.force_build }}" != "true" ] && \
-             curl -fsSL "https://${PAGES_HOST}/${REPO_PATH}" 2>/dev/null | grep -qE "^Version: 1:${VER}\+v3"; then
+            curl -fsSL "https://${PAGES_HOST}/${REPO_PATH}" 2>/dev/null | grep -qE "^Version: 1:${VER}\+v3"; then
             echo "built=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
