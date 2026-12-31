@@ -17,7 +17,7 @@ permissions:
   actions: write
   
 env:
-  PACKAGES: "libzstd brotli pcre2 sqlite3 nginx openssh passt crun jq curl nftables"
+  PACKAGES: "libzstd brotli pcre2 sqlite3 nginx passt crun jq curl nftables"
   DEB_HOST: "deb.debian.org"
 
 
@@ -275,6 +275,61 @@ jobs:
           name: debian13-v3-zlibng
           path: dist/*.deb
 
+  build-upstream-openssh:
+    runs-on: ubuntu-latest
+    container: { image: debian:trixie-slim }
+    outputs: { built: "${{ steps.b.outputs.built }}" }
+    steps:
+      - name: Build latest OpenSSH
+        id: b
+        env:
+          DEB_CFLAGS_APPEND: "-O3 -march=x86-64-v3 -flto=auto"
+          DEB_LDFLAGS_APPEND: "-Wl,-O1 -Wl,--as-needed -flto=auto"
+        run: |
+          set -euo pipefail
+          sed -i 's/^Types: deb$/Types: deb deb-src/' /etc/apt/sources.list.d/debian.sources
+          apt-get update && apt-get install -y --no-install-recommends \
+            build-essential devscripts autoconf automake curl jq ca-certificates
+          apt-get build-dep -y openssh
+          mkdir -p /tmp/ssh && cd /tmp/ssh
+
+          # 1. 通过 GitHub API 获取 openssh-portable 最新稳定 Tag（例如 V_10_0_P2 -> 10.0p2）
+          GH_API="api.github.com"
+          TAG=$(curl -fsSL "https://${GH_API}/repos/openssh/openssh-portable/tags?per_page=20" \
+
+            | jq -r '.[].name' | grep -E '^V_[0-9]+_[0-9]+_P[0-9]+$' | sort -V | tail -n 1)
+          VER=$(echo "$TAG" | sed -E 's/^V_([0-9]+)_([0-9]+)_P([0-9]+)$/\1.\2p\3/')
+          echo "检测到上游最新 OpenSSH 版本: $VER (Tag: $TAG)"
+
+          # 2. 检查自建 APT 仓库是否已包含该版本
+          PAGES_HOST="cstkingkey.github.io"
+          REPO_PATH="debian-repo/dists/trixie/main/binary-amd64/Packages"
+          if [ "${{ github.event.inputs.force_build }}" != "true" ] && \
+             curl -fsSL "https://${PAGES_HOST}/${REPO_PATH}" 2>/dev/null | grep -qE "^Version: 1:${VER}\+v3"; then
+            echo "built=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # 3. 获取 Debian 13 打包框架并从 GitHub 官方 Tag 归档下载源码
+          apt-get source openssh && cp -a openssh-*/debian /tmp/deb-tpl && rm -rf openssh-*
+          GH_HOST="github.com"
+          curl -fsSL "https://${GH_HOST}/openssh/openssh-portable/archive/refs/tags/${TAG}.tar.gz" -o "openssh-${VER}.tar.gz"
+          tar -xzf "openssh-${VER}.tar.gz"
+          mv "openssh-portable-${TAG}" "openssh-${VER}"
+
+          # 4. 生成 configure 脚本、注入 Debian 打包规则并编译
+          cd "openssh-${VER}"
+          autoreconf -fi
+          cp -a /tmp/deb-tpl debian
+          rm -rf debian/patches/* && touch debian/patches/series
+          dch -v "1:${VER}+v3r${GITHUB_RUN_NUMBER}.1" --distribution "trixie" "Upstream OpenSSH ${VER} v3+LTO"
+          DEB_BUILD_OPTIONS="nocheck parallel=$(nproc)" dpkg-buildpackage -b -uc -us
+          echo "built=true" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        if: steps.b.outputs.built == 'true'
+        with: { name: debian13-v3-openssh, path: /tmp/ssh/openssh-*.deb }
+
   build-stable-kernel:
     runs-on: ubuntu-latest
     container:
@@ -515,13 +570,14 @@ jobs:
           path: dist/*.deb
 
   test-debs-v3:
-    needs: [check-versions, rebuild-source-v3, build-zlib-ng-compat, build-stable-kernel]
+    needs: [check-versions, rebuild-source-v3, build-zlib-ng-compat, build-stable-kernel, build-upstream-openssh]
     if: |
       always() &&
       needs.rebuild-source-v3.result != 'failure' &&
       needs.build-zlib-ng-compat.result != 'failure' &&
       needs.build-stable-kernel.result != 'failure' &&
-      (needs.rebuild-source-v3.result == 'success' || needs.build-zlib-ng-compat.outputs.built == 'true' || needs.build-stable-kernel.outputs.built == 'true')
+      needs.build-upstream-openssh.result != 'failure' &&
+      (needs.rebuild-source-v3.result == 'success' || needs.build-upstream-openssh.outputs.built == 'true' || needs.build-zlib-ng-compat.outputs.built == 'true' || needs.build-stable-kernel.outputs.built == 'true')
     runs-on: ubuntu-latest
     container:
       image: debian:trixie-slim
@@ -733,14 +789,15 @@ jobs:
           fi
 
   publish-apt-repo:
-    needs: [check-versions, rebuild-source-v3, test-debs-v3, build-zlib-ng-compat, build-stable-kernel]
+    needs: [check-versions, rebuild-source-v3, test-debs-v3, build-zlib-ng-compat, build-stable-kernel, build-upstream-openssh]
     if: |
       always() &&
       needs.rebuild-source-v3.result != 'failure' &&
       needs.test-debs-v3.result != 'failure' &&
       needs.build-zlib-ng-compat.result != 'failure' &&
       needs.build-stable-kernel.result != 'failure' &&
-      (needs.test-debs-v3.result == 'success' || needs.build-zlib-ng-compat.outputs.built == 'true' || needs.build-stable-kernel.outputs.built == 'true')
+      needs.build-upstream-openssh.result != 'failure' &&
+      (needs.test-debs-v3.result == 'success' || needs.build-upstream-openssh.outputs.built == 'true' || needs.build-zlib-ng-compat.outputs.built == 'true' || needs.build-stable-kernel.outputs.built == 'true')
     runs-on: ubuntu-latest
     container:
       image: debian:trixie-slim
