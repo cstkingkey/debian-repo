@@ -327,6 +327,9 @@ jobs:
           sed -i '/README\.tun/d' debian/*.docs 2>/dev/null || true
           touch README.tun
 
+          # 在 dch 修改版本号之前，为 openssh-client 添加 Replaces/Breaks 声明以平滑接管旧版 openssh-common 文件
+          sed -i '/^Package: openssh-client$/,/^$/ s/^Depends:/Replaces: openssh-common (<< 1:10.7)\nBreaks: openssh-common (<< 1:10.7)\nDepends:/' debian/control
+
           # 2. 仅构建核心三大件（openssh-client / openssh-server / openssh-sftp-server），跳过多余的图形弹窗和大型测试套件包
           dch -v "1:${VER}+v3r${GITHUB_RUN_NUMBER}.1" --distribution "trixie" "Upstream OpenSSH ${VER} v3+LTO"
           DEB_BUILD_OPTIONS="nocheck parallel=$(nproc)" dpkg-buildpackage -b -uc -us \
