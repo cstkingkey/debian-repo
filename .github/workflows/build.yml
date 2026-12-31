@@ -282,9 +282,12 @@ jobs:
     steps:
       - name: Build latest OpenSSH
         id: b
+        shell: bash
         env:
           DEB_CFLAGS_APPEND: "-O3 -march=x86-64-v3 -flto=auto"
           DEB_LDFLAGS_APPEND: "-Wl,-O1 -Wl,--as-needed -flto=auto"
+          DEBFULLNAME: "Automated Builder"
+          DEBEMAIL: "builder@localhost"
         run: |
           set -euo pipefail
           sed -i 's/^Types: deb$/Types: deb deb-src/' /etc/apt/sources.list.d/debian.sources
@@ -293,62 +296,64 @@ jobs:
           apt-get build-dep -y openssh
           mkdir -p /tmp/ssh && cd /tmp/ssh
 
-          # 1. 通过 GitHub API 获取 openssh-portable 最新稳定 Tag（例如 V_10_0_P2 -> 10.0p2）
-          GH_API="api.github.com"
+          # 1. 获取上游最新 OpenSSH 正式版本号
+          GH_API="https://github.com"
           TAG=$(curl -fsSL "https://${GH_API}/repos/openssh/openssh-portable/tags?per_page=20" \
             | jq -r '.[].name' | grep -E '^V_[0-9]+_[0-9]+_P[0-9]+$' | sort -V | tail -n 1)
           VER=$(echo "$TAG" | sed -E 's/^V_([0-9]+)_([0-9]+)_P([0-9]+)$/\1.\2p\3/')
           echo "检测到上游最新 OpenSSH 版本: $VER (Tag: $TAG)"
 
-          # 2. 检查自建 APT 仓库是否已包含该版本
+          # 2. 检查 gh-pages 仓库现有版本（使用 POSIX case 语法兼容所有 Shell）
           PAGES_HOST="cstkingkey.github.io"
           INDEX_URL="https://${PAGES_HOST}/debian-repo/dists/trixie/main/binary-amd64/Packages"
-
           EXISTING_VER=$(curl -fsSL "$INDEX_URL" 2>/dev/null \
             | awk '/^Package: openssh-client$/,/^$/ {if ($1=="Version:") print $2}' \
             | head -n 1 || true)
 
           echo "上游最新版本: 1:${VER} | 仓库现有版本: ${EXISTING_VER:-未找到}"
 
-          if [ "${{ github.event.inputs.force_build }}" != "true" ] && \
-             [[ "$EXISTING_VER" == "1:${VER}+v3"* ]]; then
-            echo "✅ 仓库已是最新上游版本 (${EXISTING_VER})，直接跳过编译！"
-            echo "built=false" >> "$GITHUB_OUTPUT"
-            exit 0
+          if [ "${{ github.event.inputs.force_build }}" != "true" ]; then
+            case "$EXISTING_VER" in
+              "1:${VER}+v3"*)
+                echo "✅ 仓库已是最新上游版本 (${EXISTING_VER})，直接跳过编译！"
+                echo "built=false" >> "$GITHUB_OUTPUT"
+                exit 0
+                ;;
+            esac
           fi
 
-          # 3. 获取 Debian 13 打包框架并从 GitHub 官方 Tag 归档下载源码
+          # 3. 获取 Debian 13 打包框架并下载上游最新源码
           apt-get source openssh && cp -a openssh-*/debian /tmp/deb-tpl && rm -rf openssh-*
           GH_HOST="github.com"
           curl -fsSL "https://${GH_HOST}/openssh/openssh-portable/archive/refs/tags/${TAG}.tar.gz" -o "openssh-${VER}.tar.gz"
           tar -xzf "openssh-${VER}.tar.gz"
           mv "openssh-portable-${TAG}" "openssh-${VER}"
-          
-          # 4. 生成 configure 脚本、注入 Debian 打包规则并编译
+
+          # 4. 生成 configure、修复文档校验与 Breaks/Replaces 追加声明
           cd "openssh-${VER}"
           autoreconf -fi
           cp -a /tmp/deb-tpl debian
           rm -rf debian/patches/* && touch debian/patches/series
-
-          # 1. 修复 Debian 专属手册页与文档文件缺失（补齐占位文件并剔除多余校验）
           sed -i '/authorized_keys\.5/d' debian/openssh-server.install debian/openssh-server.manpages 2>/dev/null || true
           sed -i '/README\.tun/d' debian/*.docs 2>/dev/null || true
           touch README.tun
 
-          # 在 dch 修改版本号之前，为 openssh-client 添加 Replaces/Breaks 声明以平滑接管旧版 openssh-common 文件
-          sed -i '/^Package: openssh-client$/,/^$/ s/^Depends:/Replaces: openssh-common (<< 1:10.7)\nBreaks: openssh-common (<< 1:10.7)\nDepends:/' debian/control
+          # 在 openssh-client 区块已有的 Breaks 和 Replaces 行末尾追加，避免重复字段语法错误
+          sed -i '/^Package: openssh-client$/,/^$/ {
+            s/^Breaks: \(.*\)/Breaks: \1, openssh-common (<< 1:10.7)/
+            s/^Replaces: \(.*\)/Replaces: \1, openssh-common (<< 1:10.7)/
+          }' debian/control
 
-          # 2. 仅构建核心三大件（openssh-client / openssh-server / openssh-sftp-server），跳过多余的图形弹窗和大型测试套件包
           dch -v "1:${VER}+v3r${GITHUB_RUN_NUMBER}.1" --distribution "trixie" "Upstream OpenSSH ${VER} v3+LTO"
           DEB_BUILD_OPTIONS="nocheck parallel=$(nproc)" dpkg-buildpackage -b -uc -us \
             -popenssh-client -popenssh-server -popenssh-sftp-server 2>/dev/null || \
           DEB_BUILD_OPTIONS="nocheck parallel=$(nproc)" dpkg-buildpackage -b -uc -us
-
           echo "built=true" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v4
         if: steps.b.outputs.built == 'true'
         with: { name: debian13-v3-openssh, path: /tmp/ssh/openssh-*.deb }
+
 
   build-stable-kernel:
     runs-on: ubuntu-latest
