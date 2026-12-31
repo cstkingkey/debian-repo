@@ -317,7 +317,7 @@ jobs:
               "1:${VER}+v3"*)
                 echo "✅ 仓库已是最新上游版本 (${EXISTING_VER})，直接跳过编译！"
                 #echo "built=false" >> "$GITHUB_OUTPUT"
-                exit 0
+                #exit 0
                 ;;
             esac
           fi
