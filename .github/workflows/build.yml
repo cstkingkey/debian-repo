@@ -1,0 +1,293 @@
+name: Build & Test Debian 13 Performance-Critical Packages (x86-64-v3)
+
+on:
+  workflow_dispatch:
+    inputs:
+      force_build:
+        description: '强制重新编译所有软件包'
+        required: false
+        default: false
+        type: boolean
+  schedule:
+    # 每天 UTC 05:23（东京时间 14:23）检测上游更新
+    - cron: "23 5 * * *"
+
+permissions:
+  contents: write
+
+env:
+  PACKAGES: "zlib-ng libzstd brotli pcre2 sqlite3 nginx openssh"
+  DEB_HOST: "deb.debian.org"
+
+jobs:
+  check-versions:
+    runs-on: ubuntu-latest
+    container:
+      image: debian:trixie-slim
+    outputs:
+      build_list: ${{ steps.check.outputs.build_list }}
+      has_updates: ${{ steps.check.outputs.has_updates }}
+    steps:
+      - name: 安装基础查询工具
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends curl ca-certificates
+
+      - name: 启用 deb-src 与 trixie-backports 并对比版本号
+        id: check
+        env:
+          REPO: ${{ github.repository }}
+          FORCE: ${{ inputs.force_build }}
+        run: |
+          set -euo pipefail
+          sed -i 's/^Types: deb$/Types: deb deb-src/' /etc/apt/sources.list.d/debian.sources
+          cat << EOF > /etc/apt/sources.list.d/trixie-backports.sources
+          Types: deb deb-src
+          URIs: http://${DEB_HOST}/debian
+          Suites: trixie-backports
+          Components: main
+          Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+          EOF
+          apt-get update
+
+          OWNER=$(echo "$REPO" | cut -d'/' -f1)
+          NAME=$(echo "$REPO" | cut -d'/' -f2)
+          PKG_URL="https://${OWNER}.github.io/${NAME}/dists/trixie/main/binary-amd64/Packages"
+          EXISTING_PKGS=$(curl -fsSL "$PKG_URL" 2>/dev/null || true)
+
+          BUILD_LIST=""
+          for pkg in $PACKAGES; do
+            UPSTREAM_VER=$(apt-cache showsrc "$pkg" | awk '/^Version:/ {print $2}' | sort -V | tail -n 1)
+            TARGET_VER="${UPSTREAM_VER}+v3"
+            echo "[$pkg] 上游最高版本 (含 backports): $UPSTREAM_VER -> 目标版本: $TARGET_VER"
+
+            if [ "$FORCE" == "true" ] || ! echo "$EXISTING_PKGS" | grep -q "Version: ${TARGET_VER}"; then
+              echo "-> 加入待编译队列: $pkg"
+              BUILD_LIST="${BUILD_LIST} ${pkg}"
+            else
+              echo "-> 已是最新，跳过。"
+            fi
+          done
+
+          BUILD_LIST=$(echo "$BUILD_LIST" | xargs)
+          echo "build_list=$BUILD_LIST" >> $GITHUB_OUTPUT
+          if [ -n "$BUILD_LIST" ]; then
+            echo "has_updates=true" >> $GITHUB_OUTPUT
+          else
+            echo "has_updates=false" >> $GITHUB_OUTPUT
+          fi
+
+  rebuild-source-v3:
+    needs: check-versions
+    if: needs.check-versions.outputs.has_updates == 'true'
+    runs-on: ubuntu-latest
+    container:
+      image: debian:trixie-slim
+    steps:
+      - name: 配置全局 x86-64-v3 编译标志与启用 trixie-backports 源码源
+        run: |
+          set -euo pipefail
+          sed -i 's/^Types: deb$/Types: deb deb-src/' /etc/apt/sources.list.d/debian.sources
+          cat << EOF > /etc/apt/sources.list.d/trixie-backports.sources
+          Types: deb deb-src
+          URIs: http://${DEB_HOST}/debian
+          Suites: trixie-backports
+          Components: main
+          Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+          EOF
+          apt-get update
+          apt-get install -y --no-install-recommends build-essential fakeroot devscripts dpkg-dev
+
+          mkdir -p /etc/dpkg
+          cat << 'EOF' > /etc/dpkg/buildflags.conf
+          APPEND CFLAGS -O3 -march=x86-64-v3
+          APPEND CXXFLAGS -O3 -march=x86-64-v3
+          EOF
+
+          dpkg-buildflags --get CFLAGS
+
+      - name: 逐个拉取 Debian 官方/Backports 源码并执行 x86-64-v3 原生重编
+        env:
+          BUILD_LIST: ${{ needs.check-versions.outputs.build_list }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/srcbuild "${GITHUB_WORKSPACE}/dist"
+
+          for pkg in $BUILD_LIST; do
+            echo "=========================================="
+            echo "正在构建 ${pkg} (x86-64-v3 优化)..."
+            echo "=========================================="
+            cd /tmp/srcbuild
+            rm -rf "${pkg}"*
+
+            if apt-cache showsrc -t trixie-backports "$pkg" >/dev/null 2>&1; then
+              echo ">>> 命中 trixie-backports 源，使用 -t trixie-backports 构建"
+              DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -t trixie-backports "$pkg"
+              apt-get source -t trixie-backports "$pkg"
+            else
+              echo ">>> 使用 trixie 主源构建"
+              DEBIAN_FRONTEND=noninteractive apt-get build-dep -y "$pkg"
+              apt-get source "$pkg"
+            fi
+
+            SRC_DIR=$(find . -maxdepth 1 -type d -name "${pkg}-*" | head -n 1)
+            cd "$SRC_DIR"
+
+            dch --local "+v3" --distribution "trixie" "Rebuild with x86-64-v3 (AVX2/BMI2/FMA) optimization"
+            DEB_BUILD_OPTIONS="parallel=$(nproc) nocheck" dpkg-buildpackage -us -uc -b
+
+            find /tmp/srcbuild -maxdepth 1 -type f -name "*.deb" ! -name "*-dbgsym_*" -exec cp -v {} "${GITHUB_WORKSPACE}/dist/" \;
+          done
+
+      - name: 上传重编后的 .deb 产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: debian13-v3-official-debs
+          path: dist/*.deb
+
+  test-debs-v3:
+    needs: [check-versions, rebuild-source-v3]
+    runs-on: ubuntu-latest
+    container:
+      image: debian:trixie-slim
+    steps:
+      - name: 下载刚编译的 .deb 软件包
+        uses: actions/download-artifact@v4
+        with:
+          name: debian13-v3-official-debs
+          path: /tmp/local-apt
+
+      - name: 🧪 在纯净环境中模拟真实 apt install 与 AVX2 指令/功能验证
+        env:
+          BUILD_LIST: ${{ needs.check-versions.outputs.build_list }}
+        run: |
+          set -euo pipefail
+          apt-get update
+          apt-get install -y --no-install-recommends dpkg-dev binutils
+
+          echo "=== 1. 构建本地临时 APT 源索引 ==="
+          cd /tmp/local-apt
+          dpkg-scanpackages . /dev/null | gzip -9c > Packages.gz
+          echo "deb [trusted=yes] file:///tmp/local-apt ./" > /etc/apt/sources.list.d/local-v3-test.list
+          apt-get update
+
+          echo "=== 2. 逐项验证安装、+v3 版本号与 AVX2 (%ymm) 指令 ==="
+          for pkg in $BUILD_LIST; do
+            case "$pkg" in
+              zlib-ng)
+                DEBIAN_FRONTEND=noninteractive apt-get install -y libz-ng2
+                dpkg-query -W -f='${Package} ${Version}\n' libz-ng2 | grep "+v3"
+                [ "$(objdump -d /usr/lib/x86_64-linux-gnu/libz-ng.so.2 | grep -c '%ymm' || true)" -gt 0 ]
+                echo "✅ libz-ng2 验证通过！"
+                ;;
+              libzstd)
+                DEBIAN_FRONTEND=noninteractive apt-get install -y libzstd1 zstd
+                dpkg-query -W -f='${Package} ${Version}\n' libzstd1 zstd | grep "+v3"
+                [ "$(objdump -d /usr/lib/x86_64-linux-gnu/libzstd.so.1 | grep -c '%ymm' || true)" -gt 0 ]
+                zstd --version
+                echo "✅ libzstd / zstd 验证通过！"
+                ;;
+              brotli)
+                DEBIAN_FRONTEND=noninteractive apt-get install -y libbrotli1 brotli
+                dpkg-query -W -f='${Package} ${Version}\n' libbrotli1 brotli | grep "+v3"
+                [ "$(objdump -d /usr/lib/x86_64-linux-gnu/libbrotlienc.so.1 | grep -c '%ymm' || true)" -gt 0 ]
+                brotli --version
+                echo "✅ brotli 验证通过！"
+                ;;
+              pcre2)
+                DEBIAN_FRONTEND=noninteractive apt-get install -y libpcre2-8-0
+                dpkg-query -W -f='${Package} ${Version}\n' libpcre2-8-0 | grep "+v3"
+                [ "$(objdump -d /usr/lib/x86_64-linux-gnu/libpcre2-8.so.0 | grep -c '%ymm' || true)" -gt 0 ]
+                echo "✅ pcre2 验证通过！"
+                ;;
+              sqlite3)
+                DEBIAN_FRONTEND=noninteractive apt-get install -y libsqlite3-0 sqlite3
+                dpkg-query -W -f='${Package} ${Version}\n' libsqlite3-0 sqlite3 | grep "+v3"
+                [ "$(objdump -d /usr/lib/x86_64-linux-gnu/libsqlite3.so.0 | grep -c '%ymm' || true)" -gt 0 ]
+                sqlite3 --version
+                echo "✅ sqlite3 验证通过！"
+                ;;
+              nginx)
+                DEBIAN_FRONTEND=noninteractive apt-get install -y nginx
+                dpkg-query -W -f='${Package} ${Version}\n' nginx nginx-core | grep "+v3"
+                [ "$(objdump -d /usr/sbin/nginx | grep -c '%ymm' || true)" -gt 0 ]
+                nginx -t
+                echo "✅ nginx 验证通过！"
+                ;;
+              openssh)
+                DEBIAN_FRONTEND=noninteractive apt-get install -y openssh-client openssh-server
+                dpkg-query -W -f='${Package} ${Version}\n' openssh-client openssh-server | grep "+v3"
+                [ "$(objdump -d /usr/sbin/sshd | grep -c '%ymm' || true)" -gt 0 ]
+                ssh -V && mkdir -p /run/sshd && /usr/sbin/sshd -t
+                echo "✅ openssh 验证通过！"
+                ;;
+            esac
+          done
+
+  publish-apt-repo:
+    needs: [check-versions, rebuild-source-v3, test-debs-v3]
+    runs-on: ubuntu-latest
+    container:
+      image: debian:trixie-slim
+    steps:
+      - name: 安装 APT 仓库索引与 GPG 签名工具
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends dpkg-dev apt-utils gnupg2 git ca-certificates
+
+      - name: 下载已通过测试的 .deb 包
+        uses: actions/download-artifact@v4
+        with:
+          name: debian13-v3-official-debs
+          path: /tmp/new-debs
+
+      - name: 更新 gh-pages 分支 APT 仓库并 GPG 签名
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          GPG_PRIV: ${{ secrets.GPG_PRIVATE_KEY }}
+          SERVER_HOST: "github.com"
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/repo && cd /tmp/repo
+          REMOTE_URL="https://x-access-token:${GH_TOKEN}@${SERVER_HOST}/${REPO}.git"
+
+          if git ls-remote --exit-code --heads "$REMOTE_URL" gh-pages >/dev/null 2>&1; then
+            git clone --depth 1 -b gh-pages "$REMOTE_URL" .
+          else
+            git init && git checkout -b gh-pages
+          fi
+
+          echo "$GPG_PRIV" | gpg --batch --import
+          KEY_ID=$(gpg --list-secret-keys --with-colons | awk -F: '/^sec:/ {print $5; exit}')
+          gpg --armor --export "$KEY_ID" > /tmp/repo/debian-v3-gpg.key
+
+          POOL_DIR="dists/trixie/main/binary-amd64"
+          mkdir -p "$POOL_DIR"
+          cp -f /tmp/new-debs/*.deb "$POOL_DIR/"
+
+          for base in $(ls "$POOL_DIR"/*.deb | xargs -n1 basename | cut -d'_' -f1 | sort -u); do
+            ls -t "$POOL_DIR/${base}_"*.deb 2>/dev/null | tail -n +3 | xargs -r rm -f
+          done
+
+          dpkg-scanpackages --multiversion "$POOL_DIR" /dev/null > "${POOL_DIR}/Packages"
+          gzip -k -f "${POOL_DIR}/Packages"
+
+          apt-ftparchive \
+            -o APT::FTPArchive::Release::Origin="Debian13-V3-Rebuild" \
+            -o APT::FTPArchive::Release::Label="Debian 13 x86-64-v3 Official Source Rebuild" \
+            -o APT::FTPArchive::Release::Suite="trixie" \
+            -o APT::FTPArchive::Release::Codename="trixie" \
+            -o APT::FTPArchive::Release::Architectures="amd64" \
+            -o APT::FTPArchive::Release::Components="main" \
+            release dists/trixie > dists/trixie/Release
+
+          rm -f dists/trixie/InRelease dists/trixie/Release.gpg
+          gpg --batch --yes --clearsign -o dists/trixie/InRelease dists/trixie/Release
+          gpg --batch --yes -abs -o dists/trixie/Release.gpg dists/trixie/Release
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.${SERVER_HOST}"
+          git add -A
+          git commit -m "chore(apt): update Debian 13 x86-64-v3 rebuilds"
+          git push -f "$REMOTE_URL" gh-pages
