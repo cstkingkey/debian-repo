@@ -315,14 +315,19 @@ jobs:
           curl -fsSL "https://${GH_HOST}/openssh/openssh-portable/archive/refs/tags/${TAG}.tar.gz" -o "openssh-${VER}.tar.gz"
           tar -xzf "openssh-${VER}.tar.gz"
           mv "openssh-portable-${TAG}" "openssh-${VER}"
-
+          
           # 4. 生成 configure 脚本、注入 Debian 打包规则并编译
           cd "openssh-${VER}"
           autoreconf -fi
           cp -a /tmp/deb-tpl debian
           rm -rf debian/patches/* && touch debian/patches/series
+
+          # 修复上游源码缺少 Debian 专属 man5/authorized_keys.5 手册页导致的 dh_install 报错
+          sed -i '/authorized_keys\.5/d' debian/openssh-server.install debian/openssh-server.manpages 2>/dev/null || true
+
           dch -v "1:${VER}+v3r${GITHUB_RUN_NUMBER}.1" --distribution "trixie" "Upstream OpenSSH ${VER} v3+LTO"
           DEB_BUILD_OPTIONS="nocheck parallel=$(nproc)" dpkg-buildpackage -b -uc -us
+
           echo "built=true" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v4
