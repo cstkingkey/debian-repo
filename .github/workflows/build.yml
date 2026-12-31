@@ -297,7 +297,7 @@ jobs:
           mkdir -p /tmp/ssh && cd /tmp/ssh
 
           # 1. 获取上游最新 OpenSSH 正式版本号
-          GH_API="https://github.com"
+          GH_API="api.github.com"
           TAG=$(curl -fsSL "https://${GH_API}/repos/openssh/openssh-portable/tags?per_page=20" \
             | jq -r '.[].name' | grep -E '^V_[0-9]+_[0-9]+_P[0-9]+$' | sort -V | tail -n 1)
           VER=$(echo "$TAG" | sed -E 's/^V_([0-9]+)_([0-9]+)_P([0-9]+)$/\1.\2p\3/')
