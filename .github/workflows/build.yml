@@ -344,6 +344,10 @@ jobs:
             s/^Replaces: \(.*\)/Replaces: \1, openssh-common (<< 1:10.7)/
           }' debian/control
 
+          # 将 Debian 13 默认安全策略写入上游 sshd_config 模板
+          sed -i 's/^#UsePAM no/UsePAM yes/' sshd_config
+          sed -i 's/^#KbdInteractiveAuthentication yes/KbdInteractiveAuthentication no/' sshd_config
+
           dch -v "1:${VER}+v3r${GITHUB_RUN_NUMBER}.1" --distribution "trixie" "Upstream OpenSSH ${VER} v3+LTO"
           DEB_BUILD_OPTIONS="nocheck parallel=$(nproc)" dpkg-buildpackage -b -uc -us \
             -popenssh-client -popenssh-server -popenssh-sftp-server 2>/dev/null || \
